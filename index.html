@@ -1,3719 +1,465 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Niharika Jain — Designer, Storyteller, Systems Thinker</title>
-<meta name="description" content="Niharika Jain is a multidisciplinary UX/UI and graphic designer creating digital products, brand systems, and physical experiences.">
-<link rel="icon" href="assets/primary-logo.png">
-<meta name="theme-color" content="#FFF7EF">
-<meta property="og:title" content="Niharika Jain — Designer, Storyteller, Systems Thinker">
-<meta property="og:description" content="Niharika Jain is a multidisciplinary UX/UI and graphic designer creating digital products, brand systems, and physical experiences.">
-<meta property="og:image" content="https://niharika12002.github.io/niharikajain.portfolio/assets/niharika-portrait.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://niharika12002.github.io/niharikajain.portfolio/">
+/* ==========================================================================
+   Niharika Jain — Portfolio
+   Shared stylesheet · Homepage V03 (photo-led)
+   Desktop reference: Figma "Homepage / Desktop — V03 Photo-led", 1440 px
+   ========================================================================== */
 
-<!-- Fonts: Fraunces (display) + Hanken Grotesk (body/UI). Caveat removed. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet">
+/* ---------- Tokens ---------- */
+:root {
+  /* Colour — V03 homepage palette (from Figma) */
+  --bg: #fcfbf8;
+  --hero-bg: #fbf0e2;
+  --ink: #20211f;
+  --muted: #64635c;
+  --rule: #e0ddd5;
+  --rule-soft: #e0ded8;
+  --footer-bg: #20211f;
+  --footer-ink: #fcfbf8;
+  --footer-muted: #c5c5be;
 
-<style>
-/* ============================================================
-   DESIGN TOKENS
-   ============================================================ */
-:root{
-  /* Color */
-  --paper:      #FFF7EF;  /* cream ground */
-  --paper-2:    #FFFCF7;  /* slightly cooler cream */
-  --ink:        #010F12;  /* primary text */
-  --teal:       #0A2D33;  /* deep teal */
-  --olive:      #4B5B34;
-  --terracotta: #A44936;
-  --marigold:   #E78916;
-  --white:      #FFFFFF;
+  /* Type */
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Fluid sizes hit the Figma value exactly at 1440 px */
+  --fs-mast: clamp(2.75rem, 5.8333vw, 6.5rem);       /* 84 */
+  --fs-logo: clamp(1.5rem, 2.0833vw, 2.125rem);      /* 30 */
+  --fs-h2: clamp(2.125rem, 3.1944vw, 3.5rem);        /* 46 */
+  --fs-lead: clamp(1.1875rem, 1.6667vw, 1.75rem);    /* 24 */
+  --fs-greet: clamp(1rem, 2.2222vw, 2.5rem);         /* 32 (scales with collage) */
+  --fs-card: clamp(1.375rem, 1.9444vw, 2rem);        /* 28 */
+  --fs-skill: clamp(1.25rem, 1.6667vw, 1.75rem);     /* 24 */
+  --fs-contact: clamp(1.5rem, 2.0833vw, 2.25rem);    /* 30 */
+  --fs-email: clamp(1.125rem, 1.5972vw, 1.625rem);   /* 23 */
+  --fs-marquee: clamp(4.5rem, 9.5833vw, 10rem);      /* 138 */
+  --fs-meta: 0.9375rem;   /* 15 */
+  --fs-body: 1rem;        /* 16 */
+  --fs-small: 1.0625rem;  /* 17 */
+  --fs-cue: 0.875rem;     /* 14 */
 
-  /* Ink tints */
-  --ink-80: rgba(1,15,18,.80);
-  --ink-60: rgba(1,15,18,.60);
-  --ink-45: rgba(1,15,18,.45);
-  --ink-12: rgba(1,15,18,.12);
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 80px;
+  --space-10: 120px;
 
-  /* Type — Caveat removed from active use */
-  --display: "Fraunces", Georgia, serif;
-  --body:    "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  /* Layout — V03 homepage uses 40 px desktop margins (not case-study margins) */
+  --page-margin: var(--space-7);
+  --page-max: 1600px;
+  --nav-h: 70px;
+  --radius: 4px;
 
-  /* Fluid type scale */
-  --step--1: clamp(0.82rem, 0.78rem + 0.2vw, 0.92rem);
-  --step-0:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --step-1:  clamp(1.25rem, 1.1rem + 0.7vw, 1.4rem);
-  --step-2:  clamp(1.75rem, 1.4rem + 1.8vw, 2.25rem);
-  --step-3:  clamp(2.5rem, 1.8rem + 3.2vw, 4rem);
-  --step-4:  clamp(2.75rem, 2rem + 4vw, 4.75rem);
-
-  /* Space (8px system) */
-  --space-half: 4px;
-  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
-  --space-5: 40px; --space-6: 48px; --space-8: 64px; --space-10: 80px;
-  --space-12: 96px; --space-16: 128px;
-
-  /* Layout */
-  --container:    1152px;
-  --page-margin:  64px;
-  --grid-gutter:  24px;
-  --maxw: var(--container);
-  --section-y: var(--space-12);
-  --header-offset: clamp(76px, 7vw, 96px);
-
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-
-  /* Borders + shadows */
-  --border-ink: 1.5px solid var(--ink);
-  --border-soft: 1px solid rgba(1,15,18,.14);
-  --shadow-graphic: 6px 6px 0 var(--ink);
-  --shadow-graphic-sm: 4px 4px 0 var(--ink);
-  --shadow-graphic-lg: 8px 8px 0 var(--ink);
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ============================================================
-   RESET / BASE
-   ============================================================ */
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--body);
-  font-size:var(--step-0);
-  line-height:1.6;
-  color:var(--ink);
-  background:var(--paper);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-/* Paper grain — scoped only to project views, not homepage */
-#pili-view::before,
-#biospherix-view::before,
-#wisdom-view::before,
-#behind-the-build-view::before {
-  content:"";
-  position:fixed;inset:0;
-  pointer-events:none;z-index:0;
-  opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--marigold);outline-offset:4px;border-radius:4px}
-button{font:inherit;cursor:pointer}
-[hidden]{display:none !important}
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
-.wrap{
-  width:min(calc(100% - 128px), var(--container));
-  max-width:var(--container);
-  margin-inline:auto;
-  padding-inline:0;
-  position:relative;z-index:1;
-}
-@media (max-width:900px){ .wrap{width:min(calc(100% - 80px), var(--container))} }
-@media (max-width:560px){ .wrap{width:min(calc(100% - 48px), var(--container))} }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-@media (max-width:900px){ :root{ --section-y: var(--space-8); } }
-@media (max-width:560px){ :root{ --section-y: var(--space-6); } }
-
-.eyebrow{
-  font-family:var(--body);font-weight:600;font-size:var(--step--1);
-  text-transform:uppercase;letter-spacing:.16em;color:var(--terracotta);
-  display:block;margin-bottom:var(--space-1);
-}
-
-/* ============================================================
-   HEADER
-   Homepage:      position absolute — scrolls away with the hero.
-   .nav-project:  position fixed + white bg — applied on all project routes.
-   ============================================================ */
-header {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  z-index: 100;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-}
-
-header.nav-project {
-  position: fixed;
-  background: #FFFFFF;
-  border-bottom-color: rgba(1,15,18,.10);
-}
-
-.nav-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem;
-  padding-block: var(--space-2);
-}
-
-/* Logo */
-.logo {
-  display: inline-flex; align-items: center;
-  flex-shrink: 0;
-}
-.logo-img {
-  height: clamp(50px, 5.5vw, 68px);
-  width: auto;
-  transition: transform .3s ease;
-}
-.logo:hover .logo-img { transform: rotate(-4deg) }
-
-/* Nav links */
-nav ul {
-  display: flex; list-style: none;
-  gap: var(--space-5);
-  flex-wrap: nowrap;
-}
-nav a {
-  font-family: var(--body);
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: .04em;
-  color: var(--ink-80);
-  position: relative; padding-block: .5rem;
-  transition: color .25s ease;
-  display: inline-block;
-  white-space: nowrap;
-}
-nav a::after {
-  content: ""; position: absolute; left: 0; bottom: -2px;
-  height: 1.5px; width: 0;
-  background: currentColor;
-  transition: width .25s ease;
-}
-nav a:hover { color: var(--ink) }
-nav a:hover::after { width: 100% }
-
-header.nav-project nav a {
-  color: var(--ink-80);
-}
-header.nav-project nav a:hover {
-  color: var(--ink);
-}
-
-@media (max-width: 640px) {
-  .nav-inner { gap: .75rem }
-  nav ul { gap: clamp(.9rem, 4vw, 1.6rem) }
-  nav a { font-size: .72rem }
-  .logo-img { height: clamp(44px, 11vw, 52px) }
-}
-@media (max-width: 380px) {
-  nav ul { gap: .7rem }
-  nav a { font-size: .68rem }
-}
-
-/* ============================================================
-   PERSONAL HERO — white canvas, character centered, identity left, hint upper-right
-   ============================================================ */
-#top { scroll-margin-top: 0 }
-
-.hero-personal {
-  position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 680px;
-  background: #FFFFFF;
-  overflow: hidden;
-  display: flex;
-  align-items: stretch;
-}
-
-/* Inner layout — full width, relative container for absolute children */
-.hero-personal-inner {
-  width: 100%;
-  max-width: 100%;
-  margin-inline: auto;
-  display: flex;
-  align-items: stretch;
-  position: relative;
-  z-index: 1;
-}
-
-/* ── Portrait zone — full hero width, centered character ── */
-.hero-portrait-zone {
-  flex: 1 1 100%;
-  width: 100%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  padding-top: var(--header-offset);
-}
-
-/* Photo trail layer — sits behind character; top offset clears homepage header */
-.hero-trail-layer {
-  position: absolute;
-  inset: var(--header-offset) 0 0 0;
-  pointer-events: none;
-  z-index: 1;
-}
-[aria-hidden="true"].hero-trail-layer { /* already aria-hidden in HTML */ }
-
-/* Character image */
-.hero-portrait-zone picture {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 0;
-}
-.hero-character {
-  position: relative;
-  z-index: 2;
-  display: block;
-  max-height: clamp(60svh, 74svh, 76svh);
-  width: min(92vw, 650px);
-  max-width: 650px;
-  height: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  margin-bottom: 0;
-  animation: heroCharReveal 1s 0.3s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes heroCharReveal {
-  from { opacity: 0; transform: translateY(16px) }
-  to   { opacity: 1; transform: none }
-}
-@media (prefers-reduced-motion: reduce) { .hero-character { animation: none } }
-
-/* ── Identity lockup — left whitespace, vertically centered beside character ── */
-.hero-identity {
-  position: absolute;
-  top: 58%;
-  bottom: auto;
-  left: max(var(--page-margin), calc((100% - var(--container)) / 2));
-  transform: translateY(-50%);
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-half);
-  width: min(260px, 22vw);
-  pointer-events: none;
-}
-
-/* Coded name — quiet label; artwork already says "Hi! I'm Niharika" */
-.hero-identity h1 {
-  font-family: var(--body);
-  font-size: .72rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-45);
-  margin: 0 0 var(--space-half);
-}
-
-/* Role — primary visual anchor of the identity block */
-.hero-identity-role {
-  font-family: var(--display);
-  font-optical-sizing: auto;
-  font-size: clamp(1.65rem, 2.2vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -.015em;
-  color: var(--ink);
-  margin: 0 0 var(--space-1);
-  max-width: 10ch;
-}
-
-/* Discipline — quieter supporting line */
-.hero-identity-discipline {
-  font-family: var(--body);
-  font-size: .76rem;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: .02em;
-  color: var(--ink-60);
-  max-width: 30ch;
+body {
   margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-/* ── Interaction hint — upper-right, below navigation ── */
-.hero-hint {
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-link {
   position: absolute;
-  top: calc(var(--header-offset) + var(--space-3));
-  right: max(var(--page-margin), calc((100% - var(--container)) / 2));
-  bottom: auto;
-  left: auto;
-  transform: none;
-  z-index: 4;
-  font-family: var(--body);
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .07em;
-  color: var(--ink-45);
-  pointer-events: none;
-  transition: opacity .5s ease;
+  left: var(--page-margin);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-body);
+}
+.skip-link:focus { top: var(--space-3); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap;
-  text-align: right;
 }
-.hero-hint.is-hidden { opacity: 0; pointer-events: none }
 
-/* ── Bottom row — scroll link only, lower-right ── */
-.hero-bottom-row {
-  position: absolute;
-  bottom: var(--space-4);
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  width: min(calc(100% - 128px), var(--container));
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
   margin-inline: auto;
-  pointer-events: none;
+  padding-inline: var(--page-margin);
 }
 
-/* Scroll-to-intro link */
-.hero-scroll-link {
-  font-family: var(--body);
-  font-size: .68rem;
+/* Shared underline-on-hover for text links */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s var(--ease-out);
+}
+.link-line:hover,
+.link-line:focus-visible { background-size: 100% 1px; }
+
+/* ---------- 1. Navigation ---------- */
+.site-nav { background: var(--bg); }
+.site-nav__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  /* Figma: logo at x40, divider x44–1396 */
+  margin-inline: calc(var(--page-margin) + var(--space-1));
+  padding-inline: 0;
+  max-width: calc(var(--page-max) - 2 * var(--page-margin) - 2 * var(--space-1));
+}
+@media (min-width: 1600px) { .site-nav__inner { margin-inline: auto; } }
+
+.site-nav__logo {
+  font-size: var(--fs-logo);
   font-weight: 600;
-  letter-spacing: .07em;
-  color: var(--ink-45);
-  text-decoration: none;
-  pointer-events: all;
-  transition: color .22s ease;
+  margin-left: calc(-1 * var(--space-1));
+  line-height: 1;
+  padding-block: var(--space-1);
 }
-.hero-scroll-link:hover,
-.hero-scroll-link:focus-visible { color: var(--ink); }
-.hero-scroll-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.site-nav__links {
+  display: flex;
+  gap: var(--space-7);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+.site-nav__links a { padding-block: var(--space-1); }
 
-/* ── Photo trail cards (created dynamically) ── */
-.hero-trail-card {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 11px;
+/* ---------- 2. Masthead ---------- */
+.masthead { padding-top: var(--space-2); padding-bottom: calc(var(--space-4) + 2px); }
+.masthead__name {
+  font-size: var(--fs-mast);
+  font-weight: 400;
+  line-height: 1.21;           /* Inter "normal" */
+  margin-left: var(--space-1);
+}
+.masthead__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--fs-meta);
+  line-height: 1.2;
+  margin-top: calc(var(--space-1) * -1);
+  padding-inline: 6px 6px;
+  text-transform: uppercase;
+}
+.masthead__roles { white-space: pre-wrap; }
+.masthead__roles span { white-space: nowrap; }
+.masthead__loc { color: var(--muted); text-align: right; }
+
+/* ---------- 3. Hero collage ---------- */
+.hero {
+  position: relative;
+  background: var(--hero-bg);
   overflow: hidden;
-  border: 1px solid rgba(1,15,18,.10);
-  box-shadow: 0 2px 8px rgba(1,15,18,.08), 0 1px 2px rgba(1,15,18,.06);
+}
+.collage {
+  position: relative;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  aspect-ratio: 1440 / 480;
+}
+/* Each photo is an independent element positioned in Figma's 1440×480 space */
+.ph {
+  position: absolute;
+  left: calc(var(--x) / 1440 * 100%);
+  top: calc(var(--y) / 480 * 100%);
+  width: calc(var(--w) / 1440 * 100%);
+  aspect-ratio: var(--ar);
+  z-index: var(--z);
   will-change: transform, opacity;
 }
-.hero-trail-card img {
-  display: block;
+.ph svg { width: 100%; height: 100%; overflow: visible; }
+
+.hero__greeting {
+  position: absolute;
+  left: calc(700 / 1440 * 100%);
+  top: calc(221 / 480 * 100%);
+  transform: translateX(-50%);
+  width: calc(220 / 1440 * 100%);
+  min-width: 7.5em;
+  text-align: center;
+  font-size: var(--fs-greet);
+  font-weight: 400;
+  line-height: 1.21;
+  z-index: 20;
+}
+
+/* Hero backdrop + entrance (JS adds .hero-anim on <html>; never applied for reduced motion) */
+.hero-anim .hero { animation: backdropIn 0.6s var(--ease-out) both; }
+.hero-anim .ph,
+.hero-anim .hero__greeting { opacity: 0; }
+.hero-anim.hero-play .ph {
+  animation: photoIn 0.9s var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+.hero-anim.hero-play .hero__greeting {
+  animation: greetIn 0.8s var(--ease-out) both;
+  animation-delay: var(--greet-delay, 1400ms);
+}
+
+@keyframes backdropIn {
+  from { background-color: var(--bg); }
+  to   { background-color: var(--hero-bg); }
+}
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--dr, 0deg)) scale(0.96);
+  }
+  60%  { opacity: 1; }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes greetIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- 4. One-line introduction ---------- */
+.intro { padding-top: var(--space-4); padding-bottom: calc(var(--space-7) + 4px); }
+.intro__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+.intro__text {
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.21;
+  max-width: 1120px;
+  padding-left: 6px;
+}
+.intro__text span { display: block; }
+.intro__cue {
+  flex: none;
+  font-size: var(--fs-cue);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-bottom: -3px;
+  margin-right: 5px;
+}
+.intro__cue .arrow { display: inline-block; transition: transform 0.3s var(--ease-out); }
+.intro__cue:hover .arrow,
+.intro__cue:focus-visible .arrow { transform: translateY(3px); }
+
+/* ---------- 5. Selected work ---------- */
+.work { padding-bottom: var(--space-8); scroll-margin-top: var(--space-5); }
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.21;
+}
+.work__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+}
+.card { display: block; }
+.card__media {
+  position: relative;
+  aspect-ratio: 664 / 333;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--rule-soft);
+}
+.card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
 }
-
-/* ── Hero responsive ── */
-
-/* Medium desktop: identity back to bottom-left before it collides with character */
-@media (max-width: 1100px) {
-  .hero-identity {
-    top: auto;
-    bottom: var(--space-5);
-    left: max(var(--page-margin), calc((100% - var(--container)) / 2));
-    transform: none;
-    width: min(250px, 26vw);
-  }
-  .hero-identity-role {
-    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-  }
-}
-
-/* Tablet: hint hidden (cursor trail JS only runs ≥900px), identity lower-left */
-@media (max-width: 899px) {
-  .hero-character {
-    max-height: clamp(52svh, 62svh, 68svh);
-    width: min(88vw, 480px);
-    max-width: 480px;
-  }
-  .hero-bottom-row {
-    width: min(calc(100% - 80px), var(--container));
-  }
-  .hero-hint { display: none; }
-  .hero-identity {
-    top: auto;
-    bottom: var(--space-5);
-    left: 40px;
-    transform: none;
-    width: min(260px, 34vw);
-  }
-}
-
-/* Mobile: identity and scroll row flow below character */
-@media (max-width: 560px) {
-  .hero-personal { height: auto; min-height: 100svh; }
-  .hero-character {
-    max-height: clamp(46svh, 58svh, 62svh);
-    width: min(84vw, 360px);
-    max-width: 360px;
-  }
-  .hero-portrait-zone {
-    flex-direction: column;
-    justify-content: flex-start;
-    padding-bottom: var(--space-5);
-  }
-  .hero-identity {
-    position: static;
-    order: 1;
-    width: 100%;
-    padding-inline: var(--space-3);
-    margin-top: var(--space-3);
-    transform: none;
-    pointer-events: auto;
-  }
-  .hero-identity-role { max-width: 12ch; }
-  .hero-identity-discipline { max-width: 34ch; }
-  .hero-bottom-row {
-    position: static;
-    order: 2;
-    width: 100%;
-    margin: var(--space-3) 0 0;
-    padding-inline: var(--space-3);
-    justify-content: flex-end;
-    pointer-events: none;
-  }
-  .hero-hint { display: none; }
-}
-
-@media (max-width: 390px) {
-  .hero-character {
-    max-height: clamp(42svh, 54svh, 58svh);
-    width: min(82vw, 300px);
-    max-width: 300px;
-  }
-}
-
-/* ============================================================
-   HOME INTRO BAND — deep teal bg, editorial personal intro
-   ============================================================ */
-.home-intro {
-  background: var(--teal);
-  color: var(--paper);
-  overflow: hidden; /* contain marquee width */
-}
-
-/* Inner wrap holds the about content */
-.home-intro-inner {
-  padding-top: var(--space-10);
-  padding-bottom: var(--space-10);
-}
-
-/* ── About: outer wrapper ── */
-.home-about {
+.card__head {
   display: flex;
-  flex-direction: column;
-}
-
-/* ── Part 1: asymmetric two-col intro ── */
-.home-about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-10);
-  align-items: start;
-}
-
-/* Left: large heading + kicker */
-.home-about-heading-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.home-intro-heading {
-  font-family: var(--display);
-  font-optical-sizing: auto;
-  font-size: clamp(
-    calc(3.25rem - 2px),
-    calc(5.25vw - 2px),
-    calc(5rem - 2px)
-  );
-  font-weight: 400;
-  line-height: .98;
-  letter-spacing: -.02em;
-  color: var(--paper);
-  max-width: 12ch;
-}
-
-.home-intro-heading span {
-  display: block;
-}
-
-/* Right: paragraph + links + meta */
-.home-about-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.home-intro-body {
-  max-width: 46ch;
-  font-family: var(--body);
-  font-size: var(--step-1);
-  line-height: 1.55;
-  color: rgba(255,247,239,.82);
-}
-
-.home-intro-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: baseline;
   margin-top: var(--space-4);
-  padding-top: 0;
-  border-top: 0;
 }
-
-.home-intro-link {
-  font-family: var(--body);
-  font-size: var(--step-0);
-  font-weight: 600;
-  color: var(--paper);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255,247,239,.38);
-  transition: color .22s ease, text-decoration-color .22s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: .25em;
-}
-.home-intro-link:hover {
-  color: var(--marigold);
-  text-decoration-color: var(--marigold);
-}
-
-.home-intro-meta {
-  margin-top: var(--space-3);
-  max-width: 58ch;
-  font-family: var(--body);
-  font-size: .78rem;
+.card__title {
+  font-size: var(--fs-card);
   font-weight: 500;
-  letter-spacing: .06em;
-  line-height: 1.6;
-  text-transform: none;
-  color: rgba(255,247,239,.56);
+  line-height: 1.21;
 }
-
-/* ── Part 2: areas of practice ── */
-.home-practice {
-  margin-top: var(--space-10);
-  padding-top: var(--space-5);
-  border-top: 1px solid rgba(255,247,239,.14);
+.card__arrow {
+  font-size: calc(var(--fs-card) * 0.964);
+  line-height: 1;
+  margin-right: var(--space-5);
+  transition: transform 0.35s var(--ease-out);
 }
-
-.home-practice-label {
-  margin-bottom: var(--space-4);
-  font-family: var(--body);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: rgba(255,247,239,.56);
+.card__tags {
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  line-height: 1.21;
 }
+.card:hover .card__media img,
+.card:focus-visible .card__media img { transform: scale(1.015); }
+.card:hover .card__arrow,
+.card:focus-visible .card__arrow { transform: translate(3px, -3px); }
+.card:hover .card__title,
+.card:focus-visible .card__title { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.card:focus-visible { outline-offset: 6px; }
 
-.home-practice-grid {
+/* Subtle one-time reveal (JS adds .reveal-on; skipped for reduced motion) */
+.reveal-on .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+.reveal-on .reveal.is-in { opacity: 1; transform: none; }
+.reveal-on .reveal:nth-child(2) { transition-delay: 0.08s; }
+
+/* ---------- 6. Skillset ---------- */
+.skills { padding-top: var(--space-4); padding-bottom: calc(var(--space-7) + 9px); scroll-margin-top: var(--space-5); }
+.skills__inner {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7);
+}
+.skills__list { padding-top: 2px; }
+.skills__item {
+  padding-block: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--rule-soft);
+}
+.skills__item:first-child { padding-top: 0; }
+.skills__item:last-child { border-bottom: 0; }
+.skills__name {
+  font-size: var(--fs-skill);
+  font-weight: 500;
+  line-height: 1.21;
+}
+.skills__detail {
+  margin-top: var(--space-1);
+  font-size: var(--fs-body);
+  color: var(--muted);
+  line-height: 1.21;
 }
 
-.home-practice-item {
-  padding-top: var(--space-2);
+/* ---------- 7. Contact + footer ---------- */
+.contact {
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-4);
+  overflow: hidden;
 }
-
-.home-practice-item.c-marigold   { border-top: 3px solid var(--marigold); }
-.home-practice-item.c-terracotta { border-top: 3px solid var(--terracotta); }
-.home-practice-item.c-olive      { border-top: 3px solid var(--olive); }
-.home-practice-item.c-teal       { border-top: 3px solid rgba(255,247,239,.55); }
-
-.home-practice-item h4 {
-  margin-bottom: var(--space-half);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--paper);
+.contact__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
 }
-
-.home-practice-item p {
-  font-family: var(--body);
-  font-size: var(--step--1);
-  line-height: 1.4;
-  color: rgba(255,247,239,.68);
+.contact__lede {
+  font-size: var(--fs-contact);
+  font-weight: 400;
+  line-height: 1.21;
 }
+.contact__email {
+  display: inline-block;
+  margin-top: var(--space-5);
+  font-size: var(--fs-email);
+  font-weight: 500;
+  line-height: 1.21;
+  overflow-wrap: anywhere;
+}
+.contact__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+  font-size: var(--fs-small);
+  padding-top: 2px;
+}
+.contact__aside a { line-height: 1.21; }
+.contact__aside a:first-child { font-weight: 500; }
 
-/* ── Skills marquee ── */
-.skills-marquee {
-  background: var(--marigold);
-  color: var(--teal);
+.marquee {
+  margin-top: calc(var(--space-8) - 4px);
+  margin-left: calc(-1 * var(--space-3));
   overflow: hidden;
   white-space: nowrap;
-  margin: 0;
-  padding-block: var(--space-2);
-  /* focus-within pauses for keyboard users */
+  font-size: var(--fs-marquee);
+  font-weight: 600;
+  line-height: 1.21;
 }
-.skills-marquee:hover .skills-marquee-track,
-.skills-marquee:focus-within .skills-marquee-track {
-  animation-play-state: paused;
-}
-.skills-marquee:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: -4px;
+.marquee__track { display: inline-flex; will-change: transform; }
+.marquee__track span { padding-right: 0.42em; }
+.marquee-on .marquee__track { animation: marquee 60s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.contact__legal {
+  margin-top: var(--space-2);
+  line-height: 1.21;
+  font-size: var(--fs-cue);
+  color: var(--footer-muted);
 }
 
-.skills-marquee-track {
-  display: inline-flex;
-  width: max-content;
-  gap: 0;
-  will-change: transform;
-  animation: marqueeScroll 36s linear infinite;
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  :root { --page-margin: var(--space-6); }
+  .work__grid { gap: var(--space-5); }
+  .intro__text span { display: inline; }
 }
 
-.skills-marquee-group {
-  display: inline-flex;
-  white-space: nowrap;
-  padding-right: var(--space-6);
-}
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  :root { --page-margin: 20px; --nav-h: 60px; --fs-greet: 1.5rem; }
 
-.skills-marquee-group span {
-  font-family: var(--body);
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--teal);
-  padding-inline: var(--space-3);
-}
+  .site-nav__links { gap: var(--space-5); }
+  .masthead { padding-bottom: var(--space-4); }
+  .masthead__name { font-size: clamp(2.5rem, 12.2vw, 3.5rem); line-height: 1.05; margin-left: 0; }
+  .masthead__meta { flex-direction: column; gap: var(--space-1); margin-top: var(--space-3); padding-inline: 2px; font-size: 0.8125rem; }
+  .masthead__loc { text-align: left; }
 
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* Reduced-motion: stop animation, wrap cleanly, no overflow */
-@media (prefers-reduced-motion: reduce) {
-  .skills-marquee {
-    white-space: normal;
-    overflow: hidden;
-    padding: var(--space-2) max(24px, calc((100vw - var(--container)) / 2));
+  /* Recomposed mobile collage: 100 × 152 unit canvas, faces kept fully in frame */
+  .collage { aspect-ratio: 100 / 152; }
+  .ph {
+    left: calc(var(--mx) * 1%);
+    top: calc(var(--my) / 152 * 100%);
+    width: calc(var(--mw) * 1%);
+    z-index: var(--mz, var(--z));
   }
-  .skills-marquee-track {
-    display: flex;
-    width: 100%;
-    animation: none;
-    transform: none;
-    flex-wrap: wrap;
-  }
-  .skills-marquee-group {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    white-space: normal;
-    padding-right: 0;
-    gap: var(--space-1) var(--space-2);
-  }
-  .skills-marquee-group[aria-hidden="true"] { display: none; }
-  .skills-marquee-group span { padding-inline: 0; }
-}
-
-/* ── Responsive ── */
-
-/* Tablet: 561px–900px */
-@media (max-width: 900px) {
-  .home-intro-inner {
-    padding-top: var(--space-8);
-    padding-bottom: var(--space-8);
-  }
-  .home-about-intro {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-  .home-intro-heading {
-    font-size: clamp(
-      calc(3.25rem - 2px),
-      calc(8vw - 2px),
-      calc(4.5rem - 2px)
-    );
-    max-width: 13ch;
-  }
-  .home-practice {
-    margin-top: var(--space-8);
-  }
-  .home-practice-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4) var(--space-3);
-  }
-}
-
-/* Mobile: 560px and below */
-@media (max-width: 560px) {
-  .home-intro-inner {
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
-  }
-  .home-about-intro {
-    gap: var(--space-4);
-  }
-  .home-intro-heading {
-    font-size: clamp(
-      calc(2.75rem - 2px),
-      calc(13vw - 2px),
-      calc(3.75rem - 2px)
-    );
-    line-height: 1;
-    max-width: 12ch;
-  }
-  .home-intro-body {
-    font-size: var(--step-0);
-  }
-  .home-intro-links {
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-  }
-  .home-practice {
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-  }
-  .home-practice-label {
-    margin-bottom: var(--space-3);
-  }
-  .home-practice-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-  .skills-marquee-group span {
-    padding-inline: var(--space-2);
-  }
-}
-
-/* ============================================================
-   SELECTED WORK — three tall editorial poster cards
-   ============================================================ */
-.work{padding-block:var(--section-y)}
-/* Homepage header is position: absolute — no scroll-margin needed for these anchors */
-#work{ scroll-margin-top: 0 }
-#contact{ scroll-margin-top: 0 }
-#behind-the-build-preview{ scroll-margin-top: 0 }
-.section-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4);
-}
-.section-head h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:400;line-height:1;letter-spacing:-.02em;
-}
-.section-head .count{font-size:var(--step--1);color:var(--ink-60);font-weight:500}
-
-.posters{
-  display:grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap:var(--grid-gutter);
-}
-@media (max-width:900px){ .posters{grid-template-columns:1fr} }
-
-.poster{
-  position:relative;overflow:hidden;border-radius:var(--radius-sm);
-  min-height:clamp(440px,44vw,560px);
-  padding:var(--space-3);
-  display:flex;flex-direction:column;
-  transition:transform .22s ease, box-shadow .22s ease;
-  isolation:isolate;
-}
-.poster:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-graphic-lg)}
-.poster h3{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-2);font-weight:500;line-height:1.05;margin-bottom:var(--space-1);
-}
-.poster-discipline{
-  font-family:var(--body);font-size:.78rem;font-weight:600;
-  text-transform:none;letter-spacing:.04em;
-  opacity:.78;margin-bottom:var(--space-2);line-height:1.4;max-width:32ch;
-}
-
-.poster--marigold{background:var(--marigold);color:var(--ink)}
-.poster--terracotta{background:var(--terracotta);color:var(--paper)}
-.poster--olive{background:var(--olive);color:var(--paper)}
-.poster--teal{background:var(--teal);color:var(--paper)}
-
-.poster-img{
-  margin-top:auto;max-width:90%;
-  object-fit:contain;
-}
-.pili-img{width:82%;margin-left:-10%;margin-bottom:-8%}
-.biospherix-img{width:95%;margin-bottom:10%}
-.wisdom-img{width:95%;margin-bottom:4%}
-.poster h3,
-.poster-discipline,
-.poster-img{position:relative;z-index:2}
-
-.poster .num{
-  position:absolute;right:-.08em;bottom:-.22em;z-index:1;
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(7rem,13vw,10.5rem);font-weight:300;line-height:1;
-  color:currentColor;opacity:.22;pointer-events:none;
-}
-.poster--marigold .num{opacity:.16}
-
-/* ============================================================
-   BEHIND THE BUILD
-   ============================================================ */
-.behind{padding-block:var(--section-y);border-top:var(--border-soft)}
-.split-head{
-  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);
-  align-items:end;margin-bottom:var(--space-6);
-}
-@media (max-width:760px){ .split-head{grid-template-columns:1fr} }
-.split-head h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:400;line-height:1;letter-spacing:-.02em;
-}
-.split-head p{font-size:var(--step-0);color:var(--ink-80);max-width:44ch}
-
-.meta-teaser-head{max-width:64ch;margin-bottom:var(--space-6)}
-.meta-teaser-head h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:400;line-height:1;letter-spacing:-.02em;margin-bottom:0;max-width:14ch;
-}
-.meta-teaser-areas{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gutter);
-  margin-bottom:var(--space-5);
-}
-@media (max-width:900px){
-  .meta-teaser-head{margin-bottom:var(--space-5)}
-  .meta-teaser-areas{grid-template-columns:1fr 1fr}
-}
-@media (max-width:560px){
-  .meta-teaser-head{margin-bottom:var(--space-4)}
-  .meta-teaser-areas{grid-template-columns:1fr;margin-bottom:var(--space-4)}
-}
-.meta-teaser-area{padding-top:var(--space-2);border-top:3px solid var(--ink)}
-.meta-teaser-area.c-marigold{border-color:var(--marigold)}
-.meta-teaser-area.c-terracotta{border-color:var(--terracotta)}
-.meta-teaser-area.c-olive{border-color:var(--olive)}
-.meta-teaser-area.c-teal{border-color:var(--teal)}
-.meta-teaser-area .idx{
-  font-family:var(--body);font-weight:700;font-size:var(--step--1);
-  color:var(--ink-45);margin-bottom:var(--space-1);display:block;
-}
-.meta-teaser-area h4{font-size:var(--step-0);font-weight:700;color:var(--ink);margin-bottom:var(--space-half)}
-.meta-teaser-area p{font-size:var(--step--1);color:var(--ink-60);line-height:1.5}
-.meta-teaser-cta{display:inline-block}
-
-/* ============================================================
-   FINAL CTA — deep teal, left-aligned editorial
-   ============================================================ */
-.final-cta{background:var(--teal);color:var(--paper);padding-block:var(--space-12);text-align:left}
-.final-cta h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(2.5rem,4.5vw,4rem);font-weight:400;line-height:1.08;letter-spacing:-.015em;
-  max-width:19ch;margin:0 0 var(--space-3);
-}
-.final-cta .sub{
-  font-family:var(--body);font-size:var(--step-1);line-height:1.55;
-  color:rgba(255,247,239,.76);max-width:58ch;margin:0 0 var(--space-5);
-}
-.final-cta .cta-row{justify-content:flex-start;align-items:center}
-
-@media (max-width:900px){
-  .final-cta{padding-block:var(--space-10)}
-}
-@media (max-width:560px){
-  .final-cta{padding-block:var(--space-8)}
-  .final-cta h2{font-size:clamp(2.25rem,11vw,3.25rem);max-width:16ch}
-  .final-cta .sub{font-size:var(--step-0)}
-  .final-cta .cta-row{align-items:flex-start}
-}
-
-/* ============================================================
-   FOOTER — minimal, compact
-   ============================================================ */
-footer{background:var(--teal);color:rgba(255,247,239,.8);padding-block:var(--space-4);border-top:1px solid rgba(255,247,239,.16)}
-.foot-minimal{
-  display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);
-}
-.foot-brand>span{font-size:var(--step--1);color:rgba(255,247,239,.86)}
-.foot-brand p{font-size:var(--step--1);color:rgba(255,247,239,.52);margin-top:var(--space-half)}
-.foot-location{font-size:var(--step--1);color:rgba(255,247,239,.58);text-align:right}
-
-@media (max-width:560px){
-  .foot-minimal{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
-  .foot-location{text-align:left}
-}
-
-/* ============================================================
-   SHARED BUTTON SYSTEM
-   ============================================================ */
-.cta-row{display:flex;gap:var(--space-2);flex-wrap:wrap}
-.btn{
-  font-family:var(--body);font-weight:600;font-size:var(--step-0);
-  padding:.85em 1.7em;border-radius:var(--radius-pill);cursor:pointer;
-  border:var(--border-ink);
-  transition:transform .18s ease, box-shadow .18s ease, background .2s ease, color .2s ease;
-  display:inline-block;
-}
-.btn:hover{transform:translate(-2px,-2px)}
-.btn-fill{background:var(--ink);color:var(--paper)}
-.btn-fill:hover{box-shadow:var(--shadow-graphic-sm)}
-.btn-marigold{background:var(--marigold);color:var(--ink)}
-.btn-marigold:hover{box-shadow:var(--shadow-graphic-sm)}
-.btn-ghost{background:transparent;color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.btn-ghost-cream{background:transparent;color:var(--paper);border-color:var(--paper)}
-.btn-ghost-cream:hover{background:var(--paper);color:var(--teal)}
-.btn-white{background:var(--paper);color:var(--teal);border-color:var(--paper)}
-.btn-white:hover{box-shadow:6px 6px 0 rgba(255,247,239,.3)}
-
-/* ============================================================
-   PROJECT VIEW — PILI
-   ============================================================ */
-.project-hero{
-  position:relative;
-  min-height:calc(100vh - 82px);
-  background:
-    linear-gradient(
-      90deg,
-      rgba(1,15,18,.16) 0%,
-      rgba(1,15,18,.24) 34%,
-      rgba(1,15,18,.50) 62%,
-      rgba(1,15,18,.74) 100%
-    ),
-    radial-gradient(
-      circle at 78% 42%,
-      rgba(10,45,51,.28) 0%,
-      rgba(10,45,51,.14) 30%,
-      rgba(1,15,18,0) 58%
-    ),
-    url("assets/pili-hero-desk.png");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  color:var(--paper);
-  display:flex;
-  align-items:center;
-  padding-block:clamp(4rem,8vw,7rem);
-  overflow:hidden;
-}
-.project-hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(
-      circle at 72% 38%,
-      rgba(10,45,51,.14) 0%,
-      rgba(10,45,51,.08) 22%,
-      rgba(1,15,18,0) 52%
-    );
-  pointer-events:none;
-}
-.project-hero .wrap{
-  position:relative;
-  z-index:2;
-}
-.project-hero-content{
-  width:min(46%, 560px);
-  margin-left:auto;
-  position:relative;
-  z-index:3;
-}
-.project-back{
-  display:inline-flex;align-items:center;gap:.4em;
-  font-size:var(--step--1);font-weight:600;color:rgba(255,247,239,.78);
-  margin-bottom:var(--space-4);
-  border-bottom:1.5px solid transparent;transition:border-color .2s ease, color .2s ease;
-}
-.project-back:hover{color:var(--paper);border-color:var(--paper)}
-.project-hero .eyebrow{color:rgba(255,247,239,.55)}
-.project-hero h1{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(4rem,8vw,7.4rem);font-weight:500;line-height:.9;
-  letter-spacing:-.02em;margin-bottom:var(--space-2);
-}
-.project-hero .subtitle{
-  font-size:clamp(1.15rem,1.4vw,1.5rem);color:var(--marigold);max-width:34ch;
-  line-height:1.42;margin-bottom:var(--space-5);
-}
-.project-hero .desc{display:none}
-.pili-meta{
-  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);
-  list-style:none;border-top:none;padding-top:0;margin-bottom:var(--space-3);
-}
-.pili-meta dt{
-  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-  color:rgba(255,247,239,.40);margin-bottom:var(--space-1);
-}
-.pili-meta dd{font-size:var(--step--1);color:rgba(255,247,239,.88);line-height:1.45}
-.pili-hero-tags{
-  display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem;
-}
-.pili-hero-tags span{
-  font-size:.72rem;color:rgba(255,247,239,.88);
-  border:1px solid rgba(255,247,239,.18);background:rgba(255,247,239,.06);
-  border-radius:var(--radius-pill);padding:.5rem .9rem;
-}
-@media (max-width:900px){
-  .project-hero{
-    background:
-      linear-gradient(
-        180deg,
-        rgba(1,15,18,.32) 0%,
-        rgba(1,15,18,.55) 40%,
-        rgba(1,15,18,.82) 100%
-      ),
-      url("assets/pili-hero-desk.png");
-    background-size:cover;background-position:center;background-repeat:no-repeat;
-    align-items:flex-end;
-    padding-block:clamp(5rem,14vw,8rem) clamp(3rem,8vw,5rem);
-  }
-  .project-hero-content{width:100%;margin-left:0}
-  .pili-meta{grid-template-columns:1fr 1fr}
-}
-@media (max-width:560px){
-  .project-hero h1{font-size:clamp(3.4rem,18vw,5rem)}
-  .pili-meta{grid-template-columns:1fr}
-}
-
-/* shared project section rhythm */
-.project-section{padding-block:var(--section-y)}
-.project-section h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:400;line-height:1.05;letter-spacing:-.02em;
-  margin-bottom:var(--space-2);
-}
-.pili-overview h2{color:var(--marigold)}
-.pili-intro{max-width:64ch;margin-bottom:var(--space-4)}
-.pili-intro p{font-size:var(--step-1);color:var(--ink-80);line-height:1.55;margin-bottom:var(--space-2)}
-
-.pili-touchpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gutter)}
-@media (max-width:760px){ .pili-touchpoints{grid-template-columns:1fr} }
-.pili-touchpoint{background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column}
-.pili-touchpoint-media{
-  height:clamp(260px, 26vw, 360px);
-  display:flex;align-items:center;justify-content:center;
-  padding:var(--space-3);
-  background:var(--paper);border-bottom:var(--border-soft);
-}
-.pili-touchpoint-img{width:100%;height:100%;object-fit:contain;object-position:center}
-.pili-touchpoint-img--device{max-width:82%;max-height:92%}
-.pili-touchpoint-img--phone{max-width:48%;max-height:96%}
-.pili-touchpoint-img--dashboard{max-width:94%;max-height:82%}
-.pili-touchpoint-body{padding:var(--space-3)}
-.pili-touchpoint h3{font-family:var(--display);font-size:var(--step-1);font-weight:500;margin-bottom:var(--space-1)}
-.pili-touchpoint p{font-size:var(--step--1);color:var(--ink-60);line-height:1.5}
-
-.pili-split{display:grid;grid-template-columns:1fr 1fr}
-@media (max-width:760px){ .pili-split{grid-template-columns:1fr} }
-.pili-split-block{padding:var(--space-8) var(--space-6)}
-.pili-split-block.marigold{background:var(--marigold);color:var(--ink)}
-.pili-split-block.terracotta{background:var(--terracotta);color:var(--paper)}
-.pili-split-block.marigold .eyebrow{color:var(--ink);opacity:.7}
-.pili-split-block.terracotta .eyebrow{color:var(--paper);opacity:.85}
-.pili-split-block h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:500;line-height:1.05;margin-bottom:var(--space-2);
-}
-.pili-split-block p{font-size:var(--step-1);max-width:38ch;line-height:1.5}
-.pili-split-block.marigold p{color:rgba(1,15,18,.75)}
-.pili-split-block.terracotta p{color:rgba(255,247,239,.88)}
-
-.pili-needs{background:var(--ink);color:var(--paper);padding-block:var(--section-y)}
-.pili-needs-grid{
-  display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,4vw,4rem);align-items:start;
-}
-@media (max-width:760px){ .pili-needs-grid{grid-template-columns:1fr} }
-.pili-needs-grid .eyebrow{color:var(--marigold)}
-.pili-needs-grid h2{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:var(--step-3);font-weight:400;line-height:1.02;
-}
-.pili-needs-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
-.pili-needs-list li{display:flex;gap:var(--space-2);border-top:1px solid rgba(255,247,239,.14);padding-top:var(--space-3)}
-.pili-needs-list li:first-child{border-top:none;padding-top:0}
-.pili-needs-list .n{font-family:var(--display);font-size:var(--step-1);color:var(--marigold);min-width:2.4ch}
-.pili-needs-list p{font-size:var(--step-0);color:rgba(255,247,239,.85);line-height:1.5}
-
-.pili-touchpoints-detail{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gutter);margin-top:var(--space-2)}
-@media (max-width:760px){ .pili-touchpoints-detail{grid-template-columns:1fr} }
-.pili-detail-card{background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);padding:var(--space-4)}
-.pili-detail-card h3{font-family:var(--display);font-size:var(--step-1);font-weight:500;margin-bottom:var(--space-1)}
-.pili-detail-card p.desc{font-size:var(--step-0);color:var(--ink-60);line-height:1.5;margin-bottom:var(--space-2)}
-.pili-detail-card .pill-row{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-bottom:var(--space-3)}
-.pili-detail-card .pill-row span{
-  font-size:.72rem;font-weight:600;padding:.4em .9em;border-radius:var(--radius-pill);
-  background:var(--paper);border:1px solid var(--ink-12);color:var(--ink-80);
-}
-.pili-detail-card img{width:100%;border-radius:var(--radius-sm);border:var(--border-soft);aspect-ratio:4/3;object-fit:contain;padding:1rem;background:var(--paper)}
-
-.pili-form{background:var(--teal);color:var(--paper);padding-block:var(--section-y)}
-.pili-form .eyebrow{color:var(--marigold)}
-.pili-form > .wrap > h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;margin-bottom:var(--space-2)}
-.pili-form .intro{font-size:var(--step-1);color:rgba(255,247,239,.9);max-width:56ch;margin-bottom:var(--space-1);line-height:1.5}
-.pili-form .supporting{font-size:var(--step-0);color:rgba(255,247,239,.62);max-width:64ch;margin-bottom:var(--space-2);line-height:1.6}
-
-.pili-version{margin-top:var(--space-8)}
-.pili-version h3{font-family:var(--display);font-size:var(--step-2);font-weight:500;margin-bottom:var(--space-1)}
-.pili-version .version-copy{font-size:var(--step-0);color:rgba(255,247,239,.7);max-width:56ch;margin-bottom:var(--space-3);line-height:1.5}
-.pili-version-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gutter)}
-@media (max-width:900px){ .pili-version-grid{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:480px){ .pili-version-grid{grid-template-columns:1fr 1fr} }
-.pili-version-grid figure{margin:0}
-.pili-version-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-sm);border:1px solid rgba(255,247,239,.16)}
-.pili-version-grid figcaption{font-size:.72rem;color:rgba(255,247,239,.55);margin-top:var(--space-1)}
-
-.pili-exhibit{background:var(--ink);color:var(--paper);padding-block:var(--section-y)}
-.pili-exhibit .eyebrow{color:var(--marigold)}
-.pili-exhibit h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;max-width:16ch;margin-bottom:var(--space-2)}
-.pili-exhibit > .wrap > p{font-size:var(--step-1);color:rgba(255,247,239,.75);max-width:56ch;margin-bottom:var(--space-5);line-height:1.5}
-.pili-exhibit-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gutter)}
-@media (max-width:760px){ .pili-exhibit-grid{grid-template-columns:1fr} }
-.pili-exhibit-grid figure{margin:0}
-.pili-exhibit-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-sm)}
-.pili-exhibit-grid figcaption{font-size:.78rem;color:rgba(255,247,239,.55);margin-top:var(--space-1)}
-
-.pili-outcome{background:#F4D5A4;background:color-mix(in srgb, var(--marigold) 32%, var(--paper) 68%);color:var(--ink);padding-block:var(--section-y)}
-.pili-outcome h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;margin-bottom:var(--space-2)}
-.pili-outcome p{font-size:var(--step-1);color:var(--ink-80);max-width:64ch;line-height:1.55;margin-bottom:var(--space-2)}
-.pili-final-nav{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  margin-top:var(--space-5);padding-top:var(--space-3);border-top:1px solid var(--ink-12);
-}
-.pili-final-nav .next{color:var(--ink-60);font-weight:600;font-size:var(--step--1);transition:color .2s ease}
-.pili-final-nav .next:hover{color:var(--ink)}
-
-/* ============================================================
-   BIOSPHERIX — CUSTOM CASE STUDY
-   ============================================================ */
-.biospherix-hero{
-  position:relative;overflow:hidden;background:var(--ink);color:var(--paper);
-  padding-block:var(--space-10);
-}
-.biospherix-hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,247,239,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,247,239,.05) 1px, transparent 1px);
-  background-size:44px 44px;
-}
-.biospherix-hero-grid{
-  position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;
-  gap:var(--space-8);align-items:center;
-}
-@media (max-width:900px){ .biospherix-hero-grid{grid-template-columns:1fr} }
-.biospherix-hero .eyebrow{color:var(--marigold)}
-.biospherix-hero h1{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(2.75rem,5vw,4.5rem);font-weight:500;line-height:1.02;
-  letter-spacing:-.01em;margin-bottom:1rem;
-}
-.biospherix-hero .subtitle{
-  font-size:var(--step-1);color:rgba(255,247,239,.85);max-width:52ch;line-height:1.5;margin-bottom:var(--space-4);
-}
-.biospherix-meta{
-  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);
-  border-top:1px solid rgba(255,247,239,.16);padding-top:var(--space-3);
-}
-@media (max-width:560px){ .biospherix-meta{grid-template-columns:1fr} }
-.biospherix-meta dt{
-  font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
-  color:rgba(255,247,239,.45);margin-bottom:var(--space-half);
-}
-.biospherix-meta dd{font-size:var(--step--1);color:rgba(255,247,239,.88);line-height:1.4}
-.biospherix-project-links{
-  display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4);
-}
-.biospherix-project-link{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:48px;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);
-  font-size:var(--step--1);font-weight:700;
-  transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-}
-.biospherix-project-link:hover{transform:translateY(-2px)}
-.biospherix-project-link--primary{
-  background:var(--terracotta);color:var(--paper);border:1px solid var(--terracotta);
-}
-.biospherix-project-link--primary:hover{
-  background:var(--paper);color:var(--ink);border-color:var(--paper);
-}
-.biospherix-project-link--secondary{
-  background:transparent;color:var(--paper);border:1px solid rgba(255,247,239,.28);
-}
-.biospherix-project-link--secondary:hover{border-color:var(--paper)}
-@media (max-width:560px){
-  .biospherix-project-links{flex-direction:column}
-  .biospherix-project-link{width:100%}
-}
-.biospherix-hero-visual{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
-.biospherix-hero-visual img{
-  width:100%;max-width:580px;object-fit:contain;
-  filter:drop-shadow(0 16px 24px rgba(1,15,18,.28));
-}
-
-.biospherix-section{padding-block:var(--space-12);border-top:var(--border-soft)}
-@media (max-width:900px){ .biospherix-section{padding-block:var(--space-8)} }
-@media (max-width:560px){ .biospherix-section{padding-block:var(--space-6)} }
-.biospherix-section h2{
-  font-family:var(--display);font-size:var(--step-2);font-weight:500;
-  letter-spacing:-.01em;margin-bottom:var(--space-3);color:var(--ink);
-}
-.biospherix-section .copy{font-size:var(--step-0);color:var(--ink-80);max-width:66ch;line-height:1.55}
-
-.biospherix-bridge{padding-block:var(--space-8)}
-@media (max-width:560px){ .biospherix-bridge{padding-block:var(--space-6)} }
-.biospherix-bridge-head{max-width:66ch;margin-bottom:var(--space-4)}
-
-.biospherix-quote{
-  margin-top:2rem;padding-left:1.4rem;border-left:3px solid var(--terracotta);
-  font-family:var(--display);font-style:italic;font-size:var(--step-1);
-  color:var(--ink);max-width:52ch;line-height:1.5;
-}
-.biospherix-person-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:start}
-@media (max-width:820px){ .biospherix-person-grid{grid-template-columns:1fr} }
-.biospherix-research-visuals{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
-.biospherix-research-figure{
-  width:100%;margin:0;
-  border:var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--paper-2);
-}
-.biospherix-research-figure img{
-  width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--paper);padding:var(--space-1);display:block;
-}
-
-.biospherix-problem{background:var(--ink);color:var(--paper);padding-block:var(--space-12)}
-@media (max-width:900px){ .biospherix-problem{padding-block:var(--space-8)} }
-@media (max-width:560px){ .biospherix-problem{padding-block:var(--space-6)} }
-.biospherix-problem .eyebrow{color:var(--marigold)}
-.biospherix-problem h2{
-  font-family:var(--display);font-size:var(--step-3);font-weight:400;
-  letter-spacing:-.02em;line-height:1.05;margin-bottom:var(--space-3);color:var(--paper);max-width:18ch;
-}
-.biospherix-problem .copy{font-size:var(--step-0);color:rgba(255,247,239,.72);max-width:66ch;line-height:1.55;}
-.biospherix-problem-layout{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-8);align-items:start;
-}
-@media (max-width:820px){ .biospherix-problem-layout{grid-template-columns:1fr} }
-.biospherix-problem-copy{max-width:580px}
-.biospherix-problem-copy .copy{margin-top:var(--space-3)}
-.biospherix-flow{display:flex;flex-direction:column;align-items:flex-start;gap:0}
-.biospherix-flow .step{
-  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--ink-80);border:1px solid var(--ink-12);border-radius:var(--radius-sm);
-  padding:.6em 1em;background:var(--paper-2);
-}
-.biospherix-flow .arrow{font-size:.9rem;color:var(--terracotta);padding:.3em 0 .3em 1.3em;line-height:1}
-.biospherix-problem .biospherix-flow .step{
-  color:var(--paper);border-color:rgba(255,247,239,.18);background:rgba(255,247,239,.05);
-}
-.biospherix-problem .biospherix-flow .arrow{color:var(--marigold)}
-
-.biospherix-bridge-figure{margin:0;border:var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--paper-2)}
-.biospherix-bridge-figure img{width:100%;display:block;object-fit:contain;background:var(--paper)}
-.biospherix-bridge-figure figcaption{font-size:var(--step--1);color:var(--ink-60);padding:var(--space-2);text-align:center}
-
-.biospherix-argument-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);margin-top:var(--space-4)}
-@media (max-width:700px){ .biospherix-argument-grid{grid-template-columns:1fr} }
-.biospherix-argument-grid .block{border-top:2px solid var(--terracotta);padding-top:1rem}
-.biospherix-argument-grid .req{
-  display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--terracotta);margin-bottom:.6rem;
-}
-.biospherix-argument-grid h3{font-family:var(--display);font-size:var(--step-1);font-weight:500;margin-bottom:.5rem;color:var(--ink)}
-.biospherix-argument-grid p{font-size:var(--step--1);color:var(--ink-60);line-height:1.5}
-
-.biospherix-diagram-3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.8rem;margin-top:var(--space-4)}
-@media (max-width:760px){ .biospherix-diagram-3{grid-template-columns:1fr} }
-.biospherix-diagram-3 .node{
-  border:1px solid var(--ink-12);border-radius:var(--radius-sm);background:var(--paper-2);
-  padding:1.4rem;text-align:center;
-}
-.biospherix-diagram-3 .node .num{font-family:var(--display);font-size:var(--step-0);color:var(--terracotta);display:block;margin-bottom:.3rem}
-.biospherix-diagram-3 .node .label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--terracotta);margin-bottom:.5rem;display:block}
-.biospherix-diagram-3 .node .action{font-size:var(--step--1);color:var(--ink-60)}
-.biospherix-diagram-3 .sep{font-size:1.2rem;color:var(--ink-45);text-align:center}
-@media (max-width:760px){ .biospherix-diagram-3 .sep{transform:rotate(90deg)} }
-
-.biospherix-model-grid{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
-  gap:var(--space-6);align-items:stretch;margin-top:var(--space-4);
-}
-@media (max-width:820px){ .biospherix-model-grid{grid-template-columns:1fr} }
-.biospherix-model-figure{
-  display:flex;flex-direction:column;min-height:100%;
-  margin:0;border:var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--paper-2);
-}
-.biospherix-model-figure img{
-  width:100%;height:100%;min-height:420px;object-fit:contain;background:var(--paper);padding:var(--space-2);
-}
-.biospherix-diagram-3.biospherix-diagram-3--stack{
-  display:flex;flex-direction:column;justify-content:space-between;height:100%;
-  gap:var(--space-2);margin-top:0;
-}
-.biospherix-diagram-3--stack .sep{transform:none}
-
-.biospherix-review-evidence{
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);
-  gap:var(--space-3);margin-top:var(--space-4);align-items:stretch;
-}
-@media (max-width:820px){ .biospherix-review-evidence{grid-template-columns:1fr} }
-.biospherix-review-lead{
-  display:flex;flex-direction:column;height:100%;
-  margin:0;border:var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--paper-2);
-}
-.biospherix-review-lead img{
-  width:100%;flex:1;min-height:0;height:100%;object-fit:contain;background:var(--paper);padding:var(--space-2);display:block;
-}
-.biospherix-review-notes{display:grid;grid-template-rows:1fr 1fr;gap:var(--space-3);height:100%}
-.biospherix-review-notes figure{
-  display:flex;flex-direction:column;margin:0;border:var(--border-soft);border-radius:var(--radius-sm);overflow:hidden;background:var(--paper-2);
-}
-.biospherix-review-notes img{width:100%;flex:1;min-height:0;object-fit:contain;background:var(--paper);padding:var(--space-2);display:block}
-
-.biospherix-research-figure figcaption,
-.biospherix-review-lead figcaption,
-.biospherix-review-notes figcaption{ padding:var(--space-2); }
-.biospherix-research-figure figcaption strong,
-.biospherix-review-lead figcaption strong,
-.biospherix-review-notes figcaption strong{
-  display:block;font-family:var(--display);font-size:var(--step-0);font-weight:500;color:var(--ink);margin-bottom:.3rem;
-}
-.biospherix-research-figure figcaption span,
-.biospherix-review-lead figcaption span,
-.biospherix-review-notes figcaption span{
-  display:block;font-size:var(--step--1);color:var(--ink-60);line-height:1.45;
-}
-
-.biospherix-before-after{margin-top:var(--space-4);border-top:var(--border-soft)}
-.biospherix-ba-head{
-  display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;padding-top:1rem;
-  font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-45);
-}
-.biospherix-ba-head span:first-child{text-align:left}
-.biospherix-ba-head span:last-child{text-align:right}
-@media (max-width:600px){
-  .biospherix-ba-head{grid-template-columns:1fr}
-  .biospherix-ba-head span:last-child{text-align:left}
-}
-.biospherix-ba-row{
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;
-  padding:.9rem 0;border-bottom:var(--border-soft);
-}
-@media (max-width:600px){ .biospherix-ba-row{grid-template-columns:1fr;text-align:left;gap:.3rem} }
-.biospherix-ba-row .before{font-size:var(--step--1);color:var(--ink-45)}
-.biospherix-ba-row .after{font-size:var(--step-0);color:var(--ink);font-weight:600;text-align:right}
-@media (max-width:600px){ .biospherix-ba-row .after{text-align:left} }
-.biospherix-ba-row .arrow{color:var(--terracotta);font-size:.9rem;text-align:center}
-
-.biospherix-tech-label{
-  display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--ink-45);margin-top:1.4rem;
-}
-.biospherix-climax h2{font-size:var(--step-3);font-weight:400}
-.biospherix-feature-full{margin-top:var(--space-4)}
-.biospherix-feature-full img{
-  width:100%;display:block;border:var(--border-soft);border-radius:var(--radius-md);background:var(--paper-2);
-}
-.biospherix-callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-4)}
-@media (max-width:760px){ .biospherix-callouts{grid-template-columns:1fr} }
-.biospherix-callouts .callout{border-top:2px solid var(--terracotta);padding-top:.9rem}
-.biospherix-callouts .num{font-family:var(--display);font-size:var(--step-1);color:var(--terracotta);margin-bottom:.4rem;display:block}
-.biospherix-callouts h4{font-size:var(--step-0);font-weight:700;color:var(--ink);margin-bottom:.4rem}
-.biospherix-callouts p{font-size:var(--step--1);color:var(--ink-60);line-height:1.5}
-
-.biospherix-proposal{margin-top:var(--space-4)}
-.biospherix-proposal img{
-  width:100%;max-height:820px;object-fit:contain;display:block;
-  border:var(--border-soft);border-radius:var(--radius-md);background:var(--paper-2);padding:1.2rem;
-}
-.biospherix-flow-inline{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:var(--space-4)}
-.biospherix-flow-inline .step{
-  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--ink-80);border:1px solid var(--ink-12);border-radius:var(--radius-pill);
-  padding:.5em 1em;background:var(--paper-2);
-}
-.biospherix-flow-inline .arrow{color:var(--terracotta);font-size:.9rem}
-
-.biospherix-ai{background:var(--ink);color:var(--paper);padding-block:var(--space-12)}
-@media (max-width:900px){ .biospherix-ai{padding-block:var(--space-8)} }
-@media (max-width:560px){ .biospherix-ai{padding-block:var(--space-6)} }
-.biospherix-ai .eyebrow{color:var(--marigold)}
-.biospherix-ai h2{font-family:var(--display);font-size:var(--step-2);font-weight:500;color:var(--paper);margin-bottom:var(--space-3);max-width:26ch}
-.biospherix-ai p{font-size:var(--step-0);color:rgba(255,247,239,.75);max-width:66ch;line-height:1.6}
-.biospherix-ai-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:var(--space-3)}
-.biospherix-ai-flow .step{
-  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:rgba(255,247,239,.9);border:1px solid rgba(255,247,239,.22);border-radius:var(--radius-pill);
-  padding:.5em 1em;
-}
-.biospherix-ai-flow .arrow{color:var(--marigold);font-size:.9rem}
-
-.biospherix-outcome{padding-block:var(--space-12);border-top:var(--border-soft)}
-@media (max-width:900px){ .biospherix-outcome{padding-block:var(--space-8)} }
-@media (max-width:560px){ .biospherix-outcome{padding-block:var(--space-6)} }
-.biospherix-outcome h2{font-family:var(--display);font-size:var(--step-2);font-weight:500;margin-bottom:var(--space-3);color:var(--ink)}
-.biospherix-outcome p{font-size:var(--step-0);color:var(--ink-80);max-width:66ch;line-height:1.55;margin-bottom:var(--space-2)}
-.biospherix-nav{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--ink-12);
-}
-.biospherix-nav a{font-weight:600;font-size:var(--step--1);color:var(--ink-60);transition:color .2s ease}
-.biospherix-nav a:hover{color:var(--ink)}
-
-/* ============================================================
-   BEHIND THE BUILD
-   ============================================================ */
-.build-hero{
-  position:relative;overflow:hidden;background:var(--ink);color:var(--paper);
-  padding-block:var(--space-12);
-}
-@media (max-width:900px){ .build-hero{padding-block:var(--space-8)} }
-@media (max-width:560px){ .build-hero{padding-block:var(--space-6)} }
-.build-hero .eyebrow{color:var(--marigold)}
-.build-hero-grid{position:relative;z-index:1}
-.build-hero-accent{
-  display:flex;height:4px;width:100%;max-width:220px;border-radius:2px;overflow:hidden;
-  margin:var(--space-3) 0 var(--space-4);
-}
-.build-hero-accent span{flex:1}
-.build-hero-accent span:nth-child(1){background:var(--marigold)}
-.build-hero-accent span:nth-child(2){background:var(--terracotta)}
-.build-hero-accent span:nth-child(3){background:var(--olive)}
-.build-hero-accent span:nth-child(4){background:var(--teal)}
-.build-hero h1{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(2.75rem,6vw,5rem);font-weight:500;line-height:1;letter-spacing:-.01em;
-  margin-bottom:var(--space-4);
-}
-.build-hero-statement{
-  font-family:var(--display);font-style:italic;font-size:var(--step-1);font-weight:400;
-  color:var(--paper);max-width:56ch;line-height:1.5;margin-bottom:var(--space-4);
-}
-.build-hero .copy{
-  font-size:var(--step-0);color:rgba(255,247,239,.75);max-width:64ch;line-height:1.6;margin-bottom:var(--space-6);
-}
-.build-meta{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4);
-  border-top:1px solid rgba(255,247,239,.16);padding-top:var(--space-3);margin-bottom:var(--space-4);
-}
-@media (max-width:560px){ .build-meta{grid-template-columns:1fr} }
-.build-meta dt{
-  font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
-  color:rgba(255,247,239,.45);margin-bottom:.4rem;
-}
-.build-meta dd{font-size:var(--step--1);color:rgba(255,247,239,.88);line-height:1.4}
-.build-github-link{
-  display:inline-flex;align-items:center;gap:.4em;
-  font-size:var(--step--1);font-weight:600;color:var(--paper);
-  border-bottom:1.5px solid rgba(255,247,239,.4);padding-bottom:2px;
-  transition:border-color .2s ease, color .2s ease;
-}
-.build-github-link:hover{color:var(--marigold);border-color:var(--marigold)}
-
-.build-section{padding-block:var(--space-12);border-top:var(--border-soft)}
-@media (max-width:900px){ .build-section{padding-block:var(--space-8)} }
-@media (max-width:560px){ .build-section{padding-block:var(--space-6)} }
-.build-section h2{
-  font-family:var(--display);font-size:var(--step-2);font-weight:500;letter-spacing:-.01em;
-  margin-bottom:var(--space-3);color:var(--ink);
-}
-.build-section .copy{font-size:var(--step-0);color:var(--ink-80);max-width:66ch;line-height:1.6}
-.build-section .copy + .copy{margin-top:var(--space-2)}
-
-.build-requirements{margin-top:var(--space-4);border-top:var(--border-soft)}
-.build-requirements .row{
-  display:grid;grid-template-columns:3rem 1fr;gap:var(--space-2);align-items:baseline;
-  padding:var(--space-2) 0;border-bottom:var(--border-soft);
-}
-.build-requirements .row .n{font-family:var(--display);color:var(--terracotta);font-size:var(--step-0)}
-.build-requirements .row .label{font-size:var(--step-0);color:var(--ink);font-weight:600}
-
-.build-evolution{margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
-.build-evolution-arrow{text-align:left;color:var(--ink-45);font-size:1rem;padding-left:.15rem}
-
-.build-evolution-initial .stage-label{
-  display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--ink-45);margin-bottom:var(--space-3);
-}
-.loose-list{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5em 1.2em;max-width:58ch}
-.loose-list span{font-family:var(--display);font-style:italic;color:var(--ink-80);font-size:var(--step-0)}
-.loose-list span:nth-child(2n){font-size:var(--step-1);opacity:.92}
-.loose-list span:nth-child(3n){font-size:.9rem;opacity:.65;transform:translateY(3px);display:inline-block}
-
-.build-evolution-friction{border-top:1px solid var(--ink-12);border-bottom:1px solid var(--ink-12);padding-block:var(--space-3)}
-.build-evolution-friction .stage-label{
-  display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--terracotta);margin-bottom:var(--space-2);
-}
-.stark-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.stark-list li{
-  font-family:var(--body);font-weight:700;font-size:var(--step-1);text-transform:uppercase;
-  letter-spacing:-.01em;color:var(--ink);line-height:1.3;
-}
-
-.build-evolution-final .stage-label{
-  display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--olive);margin-bottom:var(--space-3);
-}
-.composed-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem var(--space-4)}
-@media (max-width:560px){ .composed-list{grid-template-columns:1fr} }
-.composed-list li{display:flex;align-items:center;gap:.7em;font-size:var(--step-0);color:var(--ink)}
-.chip{width:9px;height:9px;border-radius:2px;background:var(--ink-12);flex:0 0 auto;display:inline-block}
-.chip--marigold{background:var(--marigold)}
-.chip--terracotta{background:var(--terracotta)}
-.chip--olive{background:var(--olive)}
-.chip--teal{background:var(--teal)}
-
-.build-quote{
-  margin-top:var(--space-4);padding-left:1.4rem;border-left:3px solid var(--marigold);
-  font-family:var(--display);font-style:italic;font-size:var(--step-1);color:var(--ink);
-  max-width:52ch;line-height:1.5;
-}
-
-.build-ai-flow{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);margin-top:var(--space-4)}
-.ai-flow-minor{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
-.ai-flow-minor .step{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-60);}
-.ai-flow-minor .arrow{font-size:.85rem;color:var(--ink-45)}
-.ai-flow-arrow-down{color:var(--ink-45);font-size:1rem;padding-left:.1rem}
-.ai-flow-critique{
-  width:100%;padding:var(--space-2) 0;
-  border-top:2px solid var(--terracotta);border-bottom:2px solid var(--terracotta);
-}
-.ai-flow-critique .critique-label{font-family:var(--display);font-size:var(--step-2);font-weight:500;color:var(--ink);}
-.build-emphasis{font-size:var(--step-1);color:var(--ink);font-weight:500;line-height:1.5;max-width:60ch;margin-top:var(--space-4);}
-
-.build-resistance{margin-top:var(--space-4);border-top:var(--border-soft)}
-.build-resistance-row{
-  display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:var(--space-3);align-items:start;
-  padding:var(--space-3) 0;border-bottom:var(--border-soft);
-}
-@media (max-width:760px){ .build-resistance-row{grid-template-columns:1fr} }
-.build-resistance-row .issue{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--olive)}
-.build-resistance-row .issue-num{color:var(--ink-45);margin-right:.5em}
-.build-resistance-row .what{font-size:var(--step-0);color:var(--ink-80);line-height:1.5}
-.build-resistance-row .decision{font-size:var(--step--1);font-weight:700;color:var(--ink);white-space:nowrap}
-
-.build-architecture-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-top:var(--space-4);align-items:start}
-@media (max-width:820px){ .build-architecture-split{grid-template-columns:1fr} }
-.build-architecture-col{padding-top:var(--space-2);border-top:2px solid var(--ink)}
-.build-architecture-col--workflow{border-color:var(--teal)}
-.build-architecture-col .col-label{display:block;font-family:var(--display);font-size:var(--step-1);font-weight:500;color:var(--ink)}
-.build-architecture-col .col-sub{display:block;font-size:var(--step--1);color:var(--ink-60);margin-bottom:var(--space-3)}
-.build-architecture-flow{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:var(--space-4)}
-.build-architecture-flow .step{
-  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--ink-80);border:1px solid var(--ink-12);border-radius:var(--radius-sm);
-  padding:.6em 1em;background:var(--paper-2);
-}
-.build-architecture-flow .arrow{font-size:.9rem;color:var(--teal);padding:.3em 0 .3em 1.3em;line-height:1}
-.build-architecture-tree{border-left:2px solid var(--ink-12);padding-left:var(--space-3)}
-.build-architecture-tree > .root{font-family:var(--display);font-size:var(--step-1);color:var(--ink);margin-bottom:var(--space-2)}
-.build-architecture-tree ul{list-style:none;display:flex;flex-direction:column;gap:var(--space-2)}
-.build-architecture-tree li{border-left:2px solid var(--ink-12);padding-left:var(--space-3)}
-.build-architecture-tree li strong{display:block;font-size:var(--step-0);color:var(--ink);font-weight:700}
-.build-architecture-tree li span{font-size:var(--step--1);color:var(--ink-60)}
-
-.build-timeline{list-style:none;margin-top:var(--space-4);position:relative;padding-left:28px}
-.build-timeline::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:1px;background:var(--ink-12)}
-.build-timeline li{position:relative;padding-bottom:var(--space-3);font-size:var(--step-0);color:var(--ink-60);line-height:1.4}
-.build-timeline li:last-child{padding-bottom:0}
-.build-timeline li::before{
-  content:"";position:absolute;left:-28px;top:.4em;
-  width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--ink-12);
-}
-.build-timeline li.is-milestone{color:var(--ink);font-weight:600;font-size:var(--step-1)}
-.build-timeline li.is-milestone::before{
-  width:11px;height:11px;left:-29px;border:2px solid var(--terracotta);background:var(--terracotta);
-}
-.build-repo-link{
-  display:inline-flex;align-items:center;gap:.5em;margin-top:var(--space-4);
-  font-weight:700;font-size:var(--step-0);color:var(--ink);
-  border-bottom:1.5px solid var(--terracotta);padding-bottom:2px;
-  transition:color .2s ease;
-}
-.build-repo-link:hover{color:var(--terracotta)}
-
-.build-outcome{padding-block:var(--space-12);border-top:var(--border-soft)}
-@media (max-width:900px){ .build-outcome{padding-block:var(--space-8)} }
-@media (max-width:560px){ .build-outcome{padding-block:var(--space-6)} }
-.build-outcome h2{font-family:var(--display);font-size:var(--step-2);font-weight:500;margin-bottom:var(--space-3);color:var(--ink)}
-.build-outcome .copy{font-size:var(--step-0);color:var(--ink-80);max-width:66ch;line-height:1.6;margin-bottom:var(--space-4)}
-.build-outcome .build-hero-statement{
-  color:var(--ink);border-left:3px solid var(--teal);padding-left:1.4rem;
-  font-size:var(--step-1);max-width:52ch;margin-bottom:0;
-}
-.build-final-nav{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  margin-top:var(--space-6);padding-top:var(--space-3);border-top:1px solid var(--ink-12);
-}
-.build-final-nav a{font-weight:600;font-size:var(--step--1);color:var(--ink-60);transition:color .2s ease}
-.build-final-nav a:hover{color:var(--ink)}
-
-/* ============================================================
-   WISDOM — LOOKBOOK-INSPIRED CASE STUDY
-   ============================================================ */
-#wisdom-view{--wred:#E23F1C}
-#wisdom-view .eyebrow{color:var(--wred)}
-
-.wisdom-back{
-  display:inline-flex;align-items:center;gap:.4em;
-  font-size:var(--step--1);font-weight:600;color:var(--ink-60);
-  margin-bottom:clamp(1.5rem,3vw,2.5rem);
-  border-bottom:1.5px solid transparent;transition:border-color .2s ease, color .2s ease;
-}
-.wisdom-back:hover{color:var(--ink);border-color:var(--ink)}
-
-.wisdom-hero{background:var(--paper);padding-block:clamp(3rem,6vw,5.5rem);overflow:hidden}
-.wisdom-hero-grid{display:grid;grid-template-columns:1fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
-@media (max-width:900px){ .wisdom-hero-grid{grid-template-columns:1fr} }
-.wisdom-hero h1{
-  font-family:var(--display);font-optical-sizing:auto;
-  font-size:clamp(3rem,7vw,6rem);font-weight:500;line-height:.98;
-  letter-spacing:-.02em;color:var(--ink);margin-bottom:1.1rem;
-}
-.wisdom-hero .subtitle{font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--ink-80);max-width:42ch;line-height:1.45;margin-bottom:1.2rem}
-.wisdom-hero .desc{font-size:var(--step-0);color:var(--ink-60);max-width:56ch;line-height:1.6;margin-bottom:1.8rem}
-.wisdom-editorial-meta{
-  display:flex;flex-wrap:wrap;gap:clamp(1.2rem,3vw,2.4rem);
-  padding-top:1.2rem;border-top:1px solid var(--ink-12);margin-bottom:1.8rem;
-}
-.wisdom-editorial-meta div dt{
-  font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
-  color:var(--ink-45);margin-bottom:.3rem;
-}
-.wisdom-editorial-meta div dd{font-size:var(--step--1);color:var(--ink-80);line-height:1.4}
-.wisdom-hero-visual{position:relative}
-.wisdom-hero-visual img{width:100%;max-width:480px;display:block;margin-inline:auto;object-fit:contain;position:relative;z-index:1}
-
-.wisdom-lookbook-preview{
-  appearance:none;border:0;background:transparent;padding:0;width:100%;
-  position:relative;z-index:1;display:block;text-align:left;color:inherit;cursor:pointer;
-}
-.wisdom-lookbook-preview img{
-  width:100%;max-width:480px;display:block;margin-inline:auto;
-  object-fit:contain;transition:transform .25s ease;
-}
-.wisdom-lookbook-preview img.wisdom-lookbook-cover-img{
-  width:auto;max-width:min(100%, 430px);
-  max-height:clamp(440px, 62vh, 620px);
-  object-fit:contain;
-  border:var(--border-soft);border-radius:var(--radius-sm);
-  background:var(--paper);
-  display:block;margin-inline:auto;
-}
-.wisdom-lookbook-preview:hover img{transform:translateY(-4px)}
-.wisdom-lookbook-caption{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  max-width:480px;margin:.65rem auto 0;padding-top:.65rem;
-  border-top:1px solid rgba(1,15,18,.10);
-  font-size:.78rem;color:var(--ink-45);
-}
-.wisdom-lookbook-caption span{
-  text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;font-weight:700;color:var(--wred);
-}
-.wisdom-lookbook-caption strong{font-weight:500;color:var(--ink-45)}
-.wisdom-lookbook-preview:hover .wisdom-lookbook-caption strong{color:var(--ink-60)}
-
-.wisdom-lookbook-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(1rem,3vw,2rem)}
-.wisdom-lookbook-modal[hidden]{display:none !important}
-.wisdom-lookbook-modal-backdrop{position:absolute;inset:0;background:rgba(1,15,18,.72)}
-.wisdom-lookbook-modal-panel{
-  position:relative;z-index:1;width:min(100%, 1040px);height:min(88vh, 760px);
-  background:var(--paper);border-radius:var(--radius-md);
-  border:1px solid rgba(255,247,239,.18);overflow:hidden;
-  display:flex;flex-direction:column;
-}
-.wisdom-lookbook-modal-header{
-  display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;
-  padding:1rem 1.2rem;border-bottom:var(--border-soft);background:var(--paper-2);
-}
-.wisdom-lookbook-modal-header h2{font-family:var(--display);font-size:var(--step-1);font-weight:500;margin:0}
-.wisdom-lookbook-close{
-  border:0;background:var(--ink);color:var(--paper);
-  width:36px;height:36px;border-radius:50%;font-size:1.4rem;line-height:1;
-}
-
-.wisdom-flipbook{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
-.wisdom-flipbook-stage{
-  position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  padding:clamp(.75rem, 1.8vw, 1.2rem);overflow:hidden;perspective:1400px;
-}
-.wisdom-flipbook-group{
-  display:flex;align-items:center;justify-content:center;
-  gap:0;width:auto;max-width:100%;height:100%;position:relative;
-}
-.wisdom-flipbook-group.is-spread{width:min(100%, 880px);max-width:100%;gap:0;}
-.wisdom-flipbook-group.is-spread::after{display:none;}
-.wisdom-flipbook-page{
-  margin:0;flex:0 0 auto;width:auto;height:100%;
-  display:flex;align-items:center;justify-content:center;
-}
-.wisdom-flipbook-group.is-spread .wisdom-flipbook-page{flex:1 1 50%;min-width:0;height:100%;}
-.wisdom-flipbook-group.is-spread .wisdom-flipbook-page:first-child{justify-content:flex-end;}
-.wisdom-flipbook-group.is-spread .wisdom-flipbook-page:last-child{justify-content:flex-start;}
-.wisdom-flipbook-page img{
-  display:block;width:auto;height:auto;max-height:100%;max-width:100%;
-  object-fit:contain;border:var(--border-soft);border-radius:var(--radius-sm);
-  background:var(--paper-2);
-  box-shadow:0 1px 2px rgba(1,15,18,.06), 0 10px 22px -12px rgba(1,15,18,.14);
-}
-.wisdom-flipbook-group.is-spread .wisdom-flipbook-page:first-child img{
-  border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0;
-  box-shadow:0 1px 2px rgba(1,15,18,.06), 0 10px 22px -12px rgba(1,15,18,.14),inset -6px 0 8px -6px rgba(1,15,18,.22);
-}
-.wisdom-flipbook-group.is-spread .wisdom-flipbook-page:last-child img{
-  border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0;
-  box-shadow:0 1px 2px rgba(1,15,18,.06), 0 10px 22px -12px rgba(1,15,18,.14),inset 6px 0 8px -6px rgba(1,15,18,.22);
-}
-.wisdom-flipbook-page.is-missing{
-  width:100%;height:100%;max-width:420px;
-  display:flex;align-items:center;justify-content:center;
-  border:var(--border-soft);border-radius:var(--radius-sm);background:var(--paper-2);
-  box-shadow:0 1px 2px rgba(1,15,18,.06), 0 10px 22px -12px rgba(1,15,18,.14);
-}
-.wisdom-flipbook-missing{font-size:var(--step--1);color:var(--ink-45);font-weight:600}
-.wisdom-flipbook-controls{
-  display:flex;align-items:center;justify-content:center;gap:1.4rem;
-  padding:.9rem 1.2rem;border-top:var(--border-soft);background:var(--paper-2);
-}
-.wisdom-flipbook-btn{
-  border:var(--border-ink);background:var(--paper);color:var(--ink);
-  width:38px;height:38px;border-radius:50%;font-size:1rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .2s ease,color .2s ease,opacity .2s ease;
-}
-.wisdom-flipbook-btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}
-.wisdom-flipbook-btn:disabled{opacity:.35;cursor:default}
-.wisdom-flipbook-count{font-size:var(--step--1);font-weight:600;color:var(--ink-60);min-width:11ch;text-align:center}
-
-.wisdom-page-turner{
-  position:absolute;z-index:5;overflow:hidden;pointer-events:none;
-  transform-style:preserve-3d;backface-visibility:hidden;
-  border-radius:var(--radius-sm);background:var(--paper-2);
-  box-shadow:0 12px 28px rgba(1,15,18,.2);
-}
-.wisdom-page-turner img{width:100%;height:100%;object-fit:contain;display:block}
-.wisdom-page-turner::after{content:"";position:absolute;inset:0;pointer-events:none}
-.wisdom-page-turner.turn-next{transform-origin:left center}
-.wisdom-page-turner.turn-next::after{background:linear-gradient(to right, rgba(1,15,18,0) 55%, rgba(1,15,18,.2) 100%)}
-.wisdom-page-turner.turn-prev{transform-origin:right center}
-.wisdom-page-turner.turn-prev::after{background:linear-gradient(to left, rgba(1,15,18,0) 55%, rgba(1,15,18,.2) 100%)}
-@media (prefers-reduced-motion: no-preference){
-  .wisdom-page-turner.turn-next{animation:wisdomPageTurnNext 520ms cubic-bezier(.2,.7,.2,1) forwards}
-  .wisdom-page-turner.turn-prev{animation:wisdomPageTurnPrev 520ms cubic-bezier(.2,.7,.2,1) forwards}
-}
-@keyframes wisdomPageTurnNext{
-  0%{transform:rotateY(0deg)}
-  45%{transform:rotateY(-45deg) translateZ(20px)}
-  100%{transform:rotateY(-82deg) translateZ(8px) translateX(-10px);opacity:.25}
-}
-@keyframes wisdomPageTurnPrev{
-  0%{transform:rotateY(0deg)}
-  45%{transform:rotateY(45deg) translateZ(20px)}
-  100%{transform:rotateY(82deg) translateZ(8px) translateX(10px);opacity:.25}
-}
-
-@media (max-width:640px){
-  .wisdom-lookbook-modal{padding:.6rem}
-  .wisdom-lookbook-modal-panel{height:90vh}
-  .wisdom-lookbook-caption{flex-direction:column;align-items:flex-start;gap:.25rem}
-}
-
-.wisdom-overview{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-overview-head{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,4vw,3.5rem);align-items:end;margin-bottom:clamp(2.5rem,4vw,3.5rem)}
-@media (max-width:760px){ .wisdom-overview-head{grid-template-columns:1fr} }
-.wisdom-overview h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;color:var(--ink)}
-.wisdom-overview-head p{font-size:var(--step-1);color:var(--ink-80);line-height:1.55}
-.wisdom-overview-cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gutter)}
-@media (max-width:700px){ .wisdom-overview-cards{grid-template-columns:1fr} }
-.wisdom-overview-cards .card{background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);padding:clamp(1.6rem,2.5vw,2.2rem)}
-.wisdom-overview-cards .card:last-child{transform:translateY(clamp(0px,1vw,14px))}
-@media (max-width:700px){ .wisdom-overview-cards .card:last-child{transform:none} }
-.wisdom-overview-cards .tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--wred);margin-bottom:.7rem;display:block}
-.wisdom-overview-cards h3{font-family:var(--display);font-size:var(--step-1);font-weight:500;margin-bottom:.5rem;color:var(--ink)}
-.wisdom-overview-cards p{font-size:var(--step-0);color:var(--ink-60);line-height:1.5}
-
-.wisdom-chapters{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-chapters > .wrap > .head{max-width:64ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
-.wisdom-chapters h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-.wisdom-chapters .head p{font-size:var(--step-1);color:var(--ink-80);line-height:1.5}
-.wisdom-chapter-grid{display:flex;flex-direction:column;gap:clamp(3.5rem,7vw,6.5rem)}
-.wisdom-frame-card{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
-.wisdom-frame-card:nth-child(even){grid-template-columns:1.1fr 1fr}
-.wisdom-frame-card:nth-child(even) .wisdom-frame-visual{order:2}
-.wisdom-frame-card:nth-child(even) .wisdom-frame-text{order:1}
-.wisdom-frame-card:nth-child(2){margin-left:clamp(0px,3vw,2.5rem)}
-.wisdom-frame-card:nth-child(3){margin-right:clamp(0px,3vw,2.5rem)}
-@media (max-width:820px){
-  .wisdom-frame-card,.wisdom-frame-card:nth-child(even){grid-template-columns:1fr}
-  .wisdom-frame-card:nth-child(2),.wisdom-frame-card:nth-child(3){margin-left:0;margin-right:0}
-  .wisdom-frame-card .wisdom-frame-visual,.wisdom-frame-card:nth-child(even) .wisdom-frame-visual{order:1}
-  .wisdom-frame-card .wisdom-frame-text,.wisdom-frame-card:nth-child(even) .wisdom-frame-text{order:2}
-}
-.wisdom-frame-visual{position:relative;z-index:1}
-.wisdom-frame-visual img{width:100%;max-height:420px;object-fit:contain}
-.wisdom-frame-text{position:relative;z-index:1}
-.wisdom-frame-role{
-  display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-  color:var(--paper);background:var(--wred);border-radius:var(--radius-pill);
-  padding:.4em 1em;margin-bottom:1.1rem;
-}
-.wisdom-frame-text h3{font-family:var(--display);font-size:var(--step-2);font-weight:500;margin-bottom:.7rem;color:var(--ink);line-height:1.05}
-.wisdom-frame-text p{font-size:var(--step-0);color:var(--ink-60);line-height:1.55;max-width:48ch}
-
-.wisdom-strategy{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-strategy h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-.wisdom-strategy > .wrap > p{font-size:var(--step-1);color:var(--ink-80);max-width:66ch;line-height:1.55;margin-bottom:2.2rem}
-.wisdom-artifact{margin-top:1.6rem;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
-.wisdom-artifact img{width:100%;max-height:560px;object-fit:contain;padding:1.6rem;background:var(--paper);display:block}
-.wisdom-artifact figcaption{font-size:var(--step--1);color:var(--ink-60);padding:0 1.6rem 1.4rem;text-align:center}
-
-.wisdom-presentation{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-presentation h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-.wisdom-presentation > .wrap > p{font-size:var(--step-1);color:var(--ink-80);max-width:66ch;line-height:1.55;margin-bottom:2rem}
-.wisdom-presentation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gutter);margin-top:1.6rem}
-@media (max-width:760px){ .wisdom-presentation-grid{grid-template-columns:1fr} }
-.wisdom-presentation-grid figure{margin:0;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
-.wisdom-presentation-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.wisdom-presentation-grid figcaption{font-size:var(--step--1);color:var(--ink-60);padding:1rem;text-align:center}
-
-.wisdom-development{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-development h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-.wisdom-development > .wrap > p{font-size:var(--step-1);color:var(--ink-80);max-width:66ch;line-height:1.55;margin-bottom:2.2rem}
-.wisdom-process-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:var(--grid-gutter);margin-bottom:var(--grid-gutter)}
-@media (max-width:760px){ .wisdom-process-grid{grid-template-columns:1fr;grid-template-rows:none} }
-.wisdom-process-grid .lead{grid-row:1/3}
-@media (max-width:760px){ .wisdom-process-grid .lead{grid-row:auto} }
-.wisdom-process-grid figure{margin:0;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column}
-.wisdom-process-grid .lead img{width:100%;height:100%;min-height:340px;object-fit:contain;padding:1.4rem;background:var(--paper)}
-.wisdom-process-grid .support img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:1rem;background:var(--paper)}
-.wisdom-process-grid figcaption{font-size:var(--step--1);color:var(--ink-60);padding:0 1.2rem 1.1rem;text-align:center;margin-top:auto}
-.wisdom-fit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gutter)}
-@media (max-width:760px){ .wisdom-fit-grid{grid-template-columns:repeat(2,1fr)} }
-.wisdom-fit-grid figure{margin:0;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
-.wisdom-fit-grid img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.wisdom-fit-grid figcaption{font-size:var(--step--1);color:var(--ink-60);padding:.7rem 1rem;text-align:center}
-
-.wisdom-retail{padding-block:var(--section-y);border-top:var(--border-soft);position:relative;overflow:hidden}
-.wisdom-retail-head{position:relative}
-.wisdom-retail-head::before{
-  content:"RETAIL";position:absolute;z-index:0;top:-1.6rem;left:-.05em;
-  font-family:var(--display);font-weight:600;letter-spacing:-.03em;
-  font-size:clamp(3.5rem,9vw,7rem);color:var(--wred);opacity:.08;
-  white-space:nowrap;pointer-events:none;
-}
-.wisdom-retail-head > *{position:relative;z-index:1}
-.wisdom-retail h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;color:var(--ink)}
-.wisdom-retail > .wrap > .wisdom-retail-head > p{font-size:var(--step-1);color:var(--ink-80);max-width:66ch;line-height:1.55;margin-bottom:2rem}
-.wisdom-retail-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gutter);margin-bottom:var(--grid-gutter)}
-@media (max-width:700px){ .wisdom-retail-grid{grid-template-columns:1fr} }
-.wisdom-retail-grid figure{margin:0;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
-.wisdom-retail-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:1rem;background:var(--paper)}
-.wisdom-retail-grid figcaption{font-size:var(--step--1);color:var(--ink-60);padding:0 1rem 1rem;text-align:center}
-.wisdom-retail-climax{margin-top:1.6rem;background:var(--paper-2);border:var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
-.wisdom-retail-climax img{width:100%;max-height:760px;object-fit:contain;padding:1.6rem;background:var(--paper);display:block}
-.wisdom-retail-climax figcaption{font-size:var(--step--1);color:var(--ink-60);padding:1.2rem 1.6rem;text-align:center}
-
-.wisdom-campaign{background:var(--ink);color:var(--paper);padding-block:var(--section-y)}
-.wisdom-campaign h2{font-family:var(--display);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em;margin-bottom:1rem;max-width:20ch}
-.wisdom-campaign p{font-size:var(--step-1);color:rgba(255,247,239,.75);max-width:60ch;line-height:1.55;margin-bottom:2rem}
-.wisdom-campaign-cta{
-  appearance:none;background:transparent;border:0;cursor:pointer;
-  display:inline-flex;align-items:center;gap:.6em;
-  color:var(--paper);font-weight:700;font-size:var(--step-0);
-  border-bottom:1.5px solid var(--wred);padding:0 0 .25rem;
-  transition:color .2s ease, border-color .2s ease;
-}
-.wisdom-campaign-cta:hover{color:var(--wred);border-color:var(--paper)}
-.wisdom-campaign-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
-@media (max-width:820px){ .wisdom-campaign-grid{grid-template-columns:1fr} }
-.wisdom-campaign-visual{
-  background:var(--wred);border-radius:var(--radius-md);overflow:hidden;
-  min-height:260px;display:flex;align-items:center;justify-content:center;position:relative;
-}
-.wisdom-campaign-visual img{width:100%;max-height:520px;object-fit:contain;display:block}
-.wisdom-campaign-visual .fallback-mark{
-  display:none;font-family:var(--display);font-weight:600;letter-spacing:-.02em;
-  font-size:clamp(2rem,5vw,3.2rem);color:var(--paper);
-}
-.wisdom-campaign-visual.img-error .fallback-mark{display:block}
-
-.wisdom-outcome{padding-block:var(--section-y);border-top:var(--border-soft)}
-.wisdom-outcome h2{font-family:var(--display);font-size:var(--step-2);font-weight:500;margin-bottom:.9rem;color:var(--ink)}
-.wisdom-outcome > .wrap > p{font-size:var(--step-0);color:var(--ink-80);max-width:64ch;line-height:1.55;margin-bottom:.8rem}
-.wisdom-final-nav{
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
-  margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--ink-12);
-}
-.wisdom-final-nav a{font-weight:600;font-size:var(--step--1);color:var(--ink-60);transition:color .2s ease}
-.wisdom-final-nav a:hover{color:var(--ink)}
+  .ph[data-mobile="off"] { display: none; }
+  .hero__greeting { top: calc(88 / 152 * 100%); width: 70%; min-width: 0; }
 
-
-/* Fixed-header offset for routed project views */
-#pili-view:not([hidden]) > .project-hero {
-  padding-top: calc(clamp(4rem, 8vw, 7rem) + var(--header-offset));
-}
-#biospherix-view:not([hidden]) > .biospherix-hero,
-#wisdom-view:not([hidden]) > .wisdom-hero {
-  padding-top: calc(clamp(3rem, 6vw, 5.5rem) + var(--header-offset));
-}
-#behind-the-build-view:not([hidden]) > .build-hero {
-  padding-top: calc(var(--space-12) + var(--header-offset));
-}
+  .intro { padding-top: var(--space-5); padding-bottom: var(--space-7); }
+  .intro__inner { flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+  .intro__text { padding-left: 0; }
+  .intro__text span { display: inline; }
+  .intro__cue { margin-right: 0; }
 
-@media (max-width: 900px) {
-  #pili-view:not([hidden]) > .project-hero {
-    padding-top: calc(clamp(5rem, 14vw, 8rem) + var(--header-offset));
-  }
-  #behind-the-build-view:not([hidden]) > .build-hero {
-    padding-top: calc(var(--space-8) + var(--header-offset));
-  }
-}
-@media (max-width: 560px) {
-  #behind-the-build-view:not([hidden]) > .build-hero {
-    padding-top: calc(var(--space-6) + var(--header-offset));
-  }
-}
+  .work__grid { grid-template-columns: 1fr; gap: var(--space-7); }
+  .skills__inner { grid-template-columns: 1fr; gap: var(--space-5); }
 
-/* ============================================================
-   MOTION
-   ============================================================ */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn:hover,.poster:hover{transform:none}
-  .hero-character{animation:none}
+  .contact__top { flex-direction: column; gap: var(--space-6); }
+  .contact__aside { align-items: flex-start; }
+  .marquee { margin-top: var(--space-7); }
 }
-</style>
-</head>
-<body>
-
-<!-- ============================ HEADER
-     Homepage: position absolute — scrolls away with hero.
-     Project routes: .nav-project → position fixed + white bg.
-============================ -->
-<header id="site-header">
-  <div class="wrap nav-inner">
-    <a href="#top" class="logo" aria-label="Niharika Jain — home">
-      <img class="logo-img" src="assets/primary-logo.png" alt="Niharika Jain">
-    </a>
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#behind-the-build">Behind the Build</a></li>
-        <!-- Resume opens in new tab instead of forcing download -->
-        <li><a href="assets/NiharikaJain_Resume.pdf" id="resume-link" target="_blank" rel="noopener">Resume</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="home-view">
-
-  <!-- ============================ PERSONAL HERO ============================ -->
-  <section class="hero-personal" id="top" aria-label="Introduction">
-    <div class="hero-personal-inner">
-
-      <!-- Portrait zone — full hero width, centered character with cursor trail -->
-      <div class="hero-portrait-zone" id="hero-portrait-zone" aria-label="Niharika Jain character illustration">
-        <div class="hero-trail-layer" aria-hidden="true" id="hero-trail-layer"></div>
-
-        <!-- Future optimization: create smaller WebP thumbnails for the cursor-trail photos. -->
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/niharika-portrait.png">
-          <img
-            class="hero-character"
-            src="assets/waving-hi.gif"
-            alt="Animated character of Niharika sitting cross-legged and waving hello."
-            fetchpriority="high"
-            decoding="async"
-            id="hero-character-img"
-          >
-        </picture>
-
-        <!-- Identity lockup — bottom-left on desktop, below character on mobile -->
-        <div class="hero-identity">
-          <h1>Niharika Jain</h1>
-          <p class="hero-identity-role">Product &amp; UX Designer</p>
-          <p class="hero-identity-discipline">Digital products &middot; Physical experiences &middot; Brand systems &middot; AI-assisted workflows</p>
-        </div>
-
-        <!-- Cursor hint — centered bottom, disappears after first trail image -->
-        <span class="hero-hint" id="hero-hint" aria-hidden="true">Move your cursor around ↗</span>
-
-        <!-- Scroll link — bottom-right -->
-        <div class="hero-bottom-row">
-          <a class="hero-scroll-link" href="#home-intro" id="hero-scroll-link">Scroll to explore ↓</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================ HOME INTRO BAND ============================ -->
-  <section class="home-intro" id="home-intro" aria-label="About and capabilities">
-
-    <!-- Skills marquee — visual transition from hero to warm introduction -->
-    <div class="skills-marquee" aria-label="Selected design skills" role="region" tabindex="0">
-      <div class="skills-marquee-track">
-        <div class="skills-marquee-group">
-          <span>UX Research</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Product Strategy</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Interface Design</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Design Systems</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Physical Prototyping</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Brand Identity</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Packaging</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Environmental Graphics</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>AI Direction</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Front-End Prototyping</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-        </div>
-        <div class="skills-marquee-group" aria-hidden="true">
-          <span>UX Research</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Product Strategy</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Interface Design</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Design Systems</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Physical Prototyping</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Brand Identity</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Packaging</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Environmental Graphics</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>AI Direction</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-          <span>Front-End Prototyping</span><span class="skills-marquee-separator" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap home-intro-inner">
-
-      <div class="home-about">
-
-        <!-- Part 1: Personal introduction -->
-        <div class="home-about-intro">
-
-          <div class="home-about-heading-group">
-            <h2 class="home-intro-heading">
-              <span>Part designer,</span>
-              <span>Part storyteller &amp;</span>
-              <span>Part system thinker</span>
-            </h2>
-          </div>
-
-          <div class="home-about-content">
-            <p class="home-intro-body">I turn complicated ideas into clear digital products, physical experiences, and brand systems—with curiosity, structure, and a little personality.</p>
-
-            <div class="home-intro-links">
-              <a
-                class="home-intro-link"
-                href="assets/NiharikaJain_Resume.pdf"
-                target="_blank"
-                rel="noopener"
-              >View résumé ↗</a>
-              <a
-                class="home-intro-link"
-                href="https://www.linkedin.com/in/niharikajain12"
-                target="_blank"
-                rel="noopener"
-              >LinkedIn ↗</a>
-            </div>
-
-            <p class="home-intro-meta">Atlanta, GA · SCAD B.F.A. User Experience Design · Graphic Design minor · 2026</p>
-          </div>
-
-        </div>
-
-        <!-- Part 2: Areas of practice -->
-        <div class="home-practice">
-
-          <h3 class="home-practice-label">Across disciplines</h3>
-
-          <div class="home-practice-grid">
-            <div class="home-practice-item c-marigold">
-              <h4>Digital Products</h4>
-              <p>UX/UI + systems</p>
-            </div>
-            <div class="home-practice-item c-terracotta">
-              <h4>Physical Experiences</h4>
-              <p>Product + space</p>
-            </div>
-            <div class="home-practice-item c-olive">
-              <h4>Brand Systems</h4>
-              <p>Identity + storytelling</p>
-            </div>
-            <div class="home-practice-item c-teal">
-              <h4>AI Workflows</h4>
-              <p>Direction + prototyping</p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ============================ SELECTED WORK ============================ -->
-  <section class="work wrap" id="work">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">The archive</span>
-        <h2>Selected Work</h2>
-      </div>
-      <span class="count">3 projects</span>
-    </div>
-
-    <div class="posters">
-
-      <!-- 01 — Pili -->
-      <a class="poster poster--marigold reveal" href="#pili">
-        <h3>Pili</h3>
-        <p class="poster-discipline">Physical product &middot; UX/UI &middot; Service ecosystem</p>
-        <img class="poster-img pili-img" src="assets/pili-device.png" alt="Pili tabletop device showing a family photo and a 'thinking of you today' message" loading="lazy" decoding="async">
-        <span class="num" aria-hidden="true">1</span>
-      </a>
-
-      <!-- 02 — BioSpherix Layout Planner -->
-      <a class="poster poster--terracotta reveal" href="#biospherix">
-        <h3>Design Your Lab</h3>
-        <p class="poster-discipline">Technical UX &middot; Functional web product &middot; AI-assisted implementation</p>
-        <img class="poster-img biospherix-img" src="assets/biospherix-cover.png" alt="BioSpherix Layout Planner interface showing an empty floor canvas, component library, and live readout panel" loading="lazy" decoding="async">
-        <span class="num" aria-hidden="true">2</span>
-      </a>
-
-      <!-- 03 — SCAD x Wisdom ATL Eyewear -->
-      <a class="poster poster--olive reveal" href="#wisdom">
-        <h3>SCAD x Wisdom ATL Eyewear</h3>
-        <p class="poster-discipline">Product &middot; Brand &middot; Packaging &middot; Retail experience</p>
-        <img class="poster-img wisdom-img" src="assets/wisdom-wsdm-one-hero.png" alt="Wisdom ATL WSDM ONE eyewear hero render" loading="lazy" decoding="async">
-        <span class="num" aria-hidden="true">3</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============================ BEHIND THE BUILD ============================ -->
-  <section class="behind wrap" id="behind-the-build-preview">
-    <div class="meta-teaser-head">
-      <span class="eyebrow">The Meta Project</span>
-      <h2 class="reveal">This portfolio is a project too.</h2>
-    </div>
-
-    <div class="meta-teaser-areas">
-      <div class="meta-teaser-area c-marigold reveal">
-        <span class="idx">01</span>
-        <h4>Visual Evolution</h4>
-        <p>How the portfolio moved from digital scrapbook and organized chaos into a calmer, more intentional system.</p>
-      </div>
-      <div class="meta-teaser-area c-terracotta reveal">
-        <span class="idx">02</span>
-        <h4>AI Direction Log</h4>
-        <p>The prompts, feedback, iterations, and redirections used to work with AI without surrendering creative control.</p>
-      </div>
-      <div class="meta-teaser-area c-olive reveal">
-        <span class="idx">03</span>
-        <h4>Records of Resistance</h4>
-        <p>Moments where technically correct AI output was creatively wrong, and I rejected, redirected, or rebuilt it.</p>
-      </div>
-      <div class="meta-teaser-area c-teal reveal">
-        <span class="idx">04</span>
-        <h4>System Architecture</h4>
-        <p>How Figma thinking, Claude-assisted implementation, one index.html, hash routing, GitHub, and GitHub Pages became one working system.</p>
-      </div>
-    </div>
-
-    <a href="#behind-the-build" class="btn btn-fill meta-teaser-cta reveal">Explore Behind the Build &rarr;</a>
-  </section>
-
-  <!-- ============================ FINAL CTA ============================ -->
-  <section class="final-cta" id="contact">
-    <div class="wrap">
-      <h2 class="reveal">Let&rsquo;s make something clear, useful, and a little unexpected.</h2>
-      <p class="sub reveal">I&rsquo;m currently looking for UX/UI, product design, brand experience, and multidisciplinary design roles where research, storytelling, and systems thinking matter.</p>
-      <div class="cta-row reveal">
-        <a href="mailto:niharikajain.1209@gmail.com" class="btn btn-white">Email me</a>
-        <a href="assets/NiharikaJain_Resume.pdf" class="btn btn-ghost-cream" target="_blank" rel="noopener">View r&eacute;sum&eacute;</a>
-        <a href="https://www.linkedin.com/in/niharikajain12" class="btn btn-ghost-cream" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ============================ PILI — PROJECT VIEW ============================ -->
-<main id="pili-view" hidden>
-
-  <section class="project-hero">
-    <div class="wrap">
-      <div class="project-hero-content">
-        <a href="#work" class="project-back">&larr; Back to Selected Work</a>
-        <span class="eyebrow">Senior Capstone Project</span>
-        <h1>Pili</h1>
-        <p class="subtitle">A calm connection system for older adults, families and caregivers.</p>
-        <p class="desc">Pili helps older adults stay connected through simple everyday moments, photos, voice notes, quick replies, reminders, and reassurance, without requiring them to manage a complex device.</p>
-        <dl class="pili-meta">
-          <div><dt>Timeline</dt><dd>March &ndash; May 2026</dd></div>
-          <div><dt>Role</dt><dd>UX Research, Product Design, UI Direction, Physical Prototyping</dd></div>
-          <div><dt>Team</dt><dd>Junchao &amp; Niharika</dd></div>
-          <div><dt>Tools</dt><dd>Figma, 3D Printing, Physical Prototyping</dd></div>
-        </dl>
-        <div class="pili-hero-tags" aria-label="Project skills">
-          <span>UX Research</span>
-          <span>Product Design</span>
-          <span>UI Direction</span>
-          <span>Physical Prototyping</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-section pili-overview wrap">
-    <span class="eyebrow">Overview</span>
-    <h2>What is Pili?</h2>
-    <div class="pili-intro">
-      <p>Pili is a calm connection system designed for older adults living apart from family, especially in care environments such as assisted living, nursing homes, and hospitals.</p>
-      <p>Pili combines three touchpoints: a tabletop device for older adults, a family app for sending moments, and a caregiver dashboard for care environments.</p>
-    </div>
-    <div class="pili-touchpoints">
-      <div class="pili-touchpoint">
-        <div class="pili-touchpoint-media">
-          <img class="pili-touchpoint-img pili-touchpoint-img--device" src="assets/pili-device.png" alt="Pili tabletop device for older adults" loading="lazy" decoding="async">
-        </div>
-        <div class="pili-touchpoint-body">
-          <h3>Pili Device</h3>
-          <p>A tabletop device for older adults, with simple physical buttons, calm messaging, and visible reassurance.</p>
-        </div>
-      </div>
-      <div class="pili-touchpoint">
-        <div class="pili-touchpoint-media">
-          <img class="pili-touchpoint-img pili-touchpoint-img--phone" src="assets/pili-family-app.png" alt="Pili family app on a phone screen" loading="lazy" decoding="async">
-        </div>
-        <div class="pili-touchpoint-body">
-          <h3>Family App</h3>
-          <p>Lets family members send photos, notes, and quick check-ins without making the older adult manage another app.</p>
-        </div>
-      </div>
-      <div class="pili-touchpoint">
-        <div class="pili-touchpoint-media">
-          <img class="pili-touchpoint-img pili-touchpoint-img--dashboard" src="assets/pili-caregiver-dashboard.png" alt="Pili caregiver dashboard on a tablet screen" loading="lazy" decoding="async">
-        </div>
-        <div class="pili-touchpoint-body">
-          <h3>Caregiver Dashboard</h3>
-          <p>Helps care staff understand resident status, support requests, and room-level information.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pili-split">
-    <div class="pili-split-block marigold">
-      <span class="eyebrow">The Challenge</span>
-      <h2>The Problem</h2>
-      <p>Regular contact does not always mean emotional closeness. For many older adults, communication tools can feel overwhelming, and asking for support can feel difficult or disruptive.</p>
-    </div>
-    <div class="pili-split-block terracotta">
-      <span class="eyebrow">The Why</span>
-      <h2>Why it Matters</h2>
-      <p>The issue is not only loneliness. It is the gap between wanting to feel connected and having tools that feel simple, calm, and appropriate for older adults, families, and caregivers.</p>
-    </div>
-  </section>
-
-  <section class="pili-needs">
-    <div class="wrap pili-needs-grid">
-      <div>
-        <span class="eyebrow">Research Findings</span>
-        <h2>User Needs</h2>
-      </div>
-      <ol class="pili-needs-list">
-        <li><span class="n">01</span><p>Feel remembered without having to ask for attention</p></li>
-        <li><span class="n">02</span><p>Receive family updates without navigating complex apps</p></li>
-        <li><span class="n">03</span><p>Ask for support without feeling watched or monitored</p></li>
-        <li><span class="n">04</span><p>Trust the device through simple, familiar interaction</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="project-section wrap">
-    <span class="eyebrow">Digital Interfaces</span>
-    <h2>Designing the Digital Touchpoints</h2>
-    <div class="pili-intro">
-      <p>While the physical device reduces interaction complexity for the older adult, the supporting apps help family members and caregivers send care, monitor updates, and respond when needed.</p>
-    </div>
-    <div class="pili-touchpoints-detail">
-      <div class="pili-detail-card">
-        <h3>Family App</h3>
-        <p class="desc">The family app helps relatives send photos, short messages, and quick emotional check-ins to the older adult&rsquo;s Pili device.</p>
-        <div class="pill-row">
-          <span>Send Photo</span><span>Send Message</span><span>Send &ldquo;Thinking of You&rdquo;</span><span>Message History</span>
-        </div>
-        <img src="assets/pili-family-app.png" alt="Pili family app screen showing send photo and send message options" loading="lazy" decoding="async">
-      </div>
-      <div class="pili-detail-card">
-        <h3>Caregiver Dashboard</h3>
-        <p class="desc">The caregiver dashboard helps staff view resident profiles, care requests, and room-level information without turning the system into a surveillance tool.</p>
-        <div class="pill-row">
-          <span>Resident Overview</span><span>Care Requests</span><span>Room Info</span><span>Quick Access</span>
-        </div>
-        <img src="assets/pili-caregiver-dashboard.png" alt="Pili caregiver dashboard screen showing resident room overview" loading="lazy" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <section class="pili-form">
-    <div class="wrap">
-      <span class="eyebrow">Physical Making</span>
-      <h2>Form Exploration</h2>
-      <p class="intro">I explored multiple physical directions before arriving at a calm, visible, approachable tabletop device.</p>
-      <p class="supporting">The final form needed to feel stable, familiar, and easy to understand. I tested circular companion objects, softer rounded forms, and finally a sloped tabletop direction with a screen, physical buttons, and a grounded base.</p>
-      <div class="pili-version">
-        <span class="eyebrow">Version 1</span>
-        <h3>Circular companion form</h3>
-        <p class="version-copy">A soft, familiar object language inspired by clocks, speakers, and tabletop objects.</p>
-        <div class="pili-version-grid">
-          <figure><img src="assets/pili-form-v1-01.jpg" alt="Circular companion form prototype, front view" loading="lazy" decoding="async"><figcaption>Front view</figcaption></figure>
-          <figure><img src="assets/pili-form-v1-02.jpg" alt="Circular companion form prototype, side angle" loading="lazy" decoding="async"><figcaption>Side angle</figcaption></figure>
-          <figure><img src="assets/pili-form-v1-03.jpg" alt="Circular companion form prototype, back and stand view" loading="lazy" decoding="async"><figcaption>Back / stand view</figcaption></figure>
-          <figure><img src="assets/pili-form-v1-04.jpg" alt="Circular companion form prototype, alternate angle" loading="lazy" decoding="async"><figcaption>Alternate angle</figcaption></figure>
-        </div>
-      </div>
-      <div class="pili-version">
-        <span class="eyebrow">Version 2</span>
-        <h3>Softer rounded object</h3>
-        <p class="version-copy">A more minimal form with fewer visual cues and a calmer silhouette.</p>
-        <div class="pili-version-grid">
-          <figure><img src="assets/pili-form-v2-01.jpg" alt="Softer rounded form prototype, front refinement" loading="lazy" decoding="async"><figcaption>Front refinement</figcaption></figure>
-          <figure><img src="assets/pili-form-v2-02.jpg" alt="Softer rounded form prototype, side exploration" loading="lazy" decoding="async"><figcaption>Side exploration</figcaption></figure>
-          <figure><img src="assets/pili-form-v2-03.jpg" alt="Softer rounded form prototype, back surface" loading="lazy" decoding="async"><figcaption>Back surface</figcaption></figure>
-          <figure><img src="assets/pili-form-v2-04.jpg" alt="Softer rounded form prototype, low profile view" loading="lazy" decoding="async"><figcaption>Low profile view</figcaption></figure>
-        </div>
-      </div>
-      <div class="pili-version">
-        <span class="eyebrow">Version 3</span>
-        <h3>Final direction</h3>
-        <p class="version-copy">A sloped tabletop form with a clear screen angle, large physical buttons, and a stable base.</p>
-        <div class="pili-version-grid">
-          <figure><img src="assets/pili-form-v3-01.jpg" alt="Final tabletop form prototype, front view" loading="lazy" decoding="async"><figcaption>Front prototype</figcaption></figure>
-          <figure><img src="assets/pili-form-v3-02.jpg" alt="Final tabletop form prototype, angled view" loading="lazy" decoding="async"><figcaption>Angled prototype</figcaption></figure>
-          <figure><img src="assets/pili-form-v3-03.jpg" alt="Final tabletop form prototype, back view" loading="lazy" decoding="async"><figcaption>Back view</figcaption></figure>
-          <figure><img src="assets/pili-form-v3-04.jpg" alt="Final tabletop form prototype, side profile" loading="lazy" decoding="async"><figcaption>Side profile</figcaption></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pili-exhibit">
-    <div class="wrap">
-      <span class="eyebrow">SCAD Senior Showcase &middot; 2026</span>
-      <h2>Exhibited at the SCAD Senior Show</h2>
-      <p>Pili was presented at the SCAD senior showcase as a complete product and experience system. The exhibit included the physical prototype, interaction cards, app touchpoints, and process documentation.</p>
-      <div class="pili-exhibit-grid">
-        <figure><img src="assets/pili-senior-show-01.jpg" alt="Pili senior showcase booth setup" loading="lazy" decoding="async"><figcaption>Senior showcase setup</figcaption></figure>
-        <figure><img src="assets/pili-senior-show-02.jpg" alt="Pili physical prototype and touchpoints on display" loading="lazy" decoding="async"><figcaption>Physical prototype and touchpoints</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="pili-outcome">
-    <div class="wrap">
-      <span class="eyebrow">Outcome</span>
-      <h2>Outcome</h2>
-      <p>Pili became a complete connection system spanning physical product design, mobile UI, caregiver tools, prototyping, and exhibition storytelling.</p>
-      <p>The project helped me practice designing across emotional needs, accessibility, physical interaction, and service ecosystems.</p>
-      <div class="pili-final-nav">
-        <a href="#work" class="btn btn-ghost">&larr; Back to Selected Work</a>
-        <a href="#biospherix" class="next">Next: Design Your Lab &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============================ BIOSPHERIX — CUSTOM CASE STUDY ============================ -->
-<main id="biospherix-view" hidden>
-
-  <section class="biospherix-hero">
-    <div class="wrap biospherix-hero-grid">
-      <div>
-        <a href="#work" class="project-back">&larr; Back to Selected Work</a>
-        <span class="eyebrow">AI-Assisted Engineering Planning Tool</span>
-        <h1>Design Your Lab</h1>
-        <p class="subtitle">A planning tool designed for a BioSpherix mechanical engineer to turn client requirements into configurable 2D system layouts before high-effort CAD or Blender work begins.</p>
-        <dl class="biospherix-meta">
-          <div><dt>Designed for</dt><dd>Nihar &middot; Mechanical Engineer at BioSpherix</dd></div>
-          <div><dt>My role</dt><dd>UX Research &middot; Product Strategy &middot; Interface Design &middot; AI-Assisted Prototyping</dd></div>
-          <div><dt>Timeline</dt><dd>2026</dd></div>
-          <div><dt>Output</dt><dd>Functional Web Prototype &middot; Printable Proposal</dd></div>
-        </dl>
-        <div class="biospherix-project-links">
-          <a href="https://niharika12002.github.io/BiospherixCatalogue/" class="biospherix-project-link biospherix-project-link--primary" target="_blank" rel="noopener noreferrer">View Live Prototype &nearr;</a>
-          <a href="https://github.com/Niharika12002/BiospherixCatalogue" class="biospherix-project-link biospherix-project-link--secondary" target="_blank" rel="noopener noreferrer">View GitHub Repository &nearr;</a>
-        </div>
-      </div>
-      <div class="biospherix-hero-visual">
-        <img src="assets/biospherix-cover.png" alt="BioSpherix Layout Planner interface showing the component library, floor canvas, and live system readout" loading="eager" decoding="async">
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-section wrap">
-    <div class="biospherix-person-grid">
-      <div class="biospherix-person-text">
-        <span class="eyebrow">01 / The Person</span>
-        <h2>Designed for one real workflow.</h2>
-        <p class="copy">Nihar is a mechanical engineer at BioSpherix who translates client requirements into custom controlled-environment system layouts. Before production-level modeling begins, he needs to understand what components belong in the system, how they fit within the available footprint, and whether the configuration is viable.</p>
-        <p class="biospherix-quote">The opportunity was not to replace engineering judgment. It was to give it a faster starting point.</p>
-      </div>
-      <div class="biospherix-research-visuals">
-        <figure class="biospherix-research-figure biospherix-research-figure--lead">
-          <img src="assets/biospherix-research-call-01.png" alt="Research conversation with Nihar about early system-layout decisions" loading="lazy" decoding="async">
-          <figcaption><strong>Research conversation</strong><span>Understanding how client requirements move toward early system-layout decisions.</span></figcaption>
-        </figure>
-        <figure class="biospherix-research-figure biospherix-research-figure--support">
-          <img src="assets/biospherix-research-call-02.png" alt="Follow-up research discussion about workflow friction" loading="lazy" decoding="async">
-          <figcaption><strong>Follow-up discussion</strong><span>Clarifying where manual interpretation and repeated modeling created friction.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-problem">
-   <div class="wrap biospherix-problem-layout">
-    <div class="biospherix-problem-copy">
-      <span class="eyebrow">The Problem</span>
-      <h2>The problem wasn&rsquo;t CAD. It was getting to CAD.</h2>
-      <p class="copy">Early planning depended on manually interpreting client requirements, referencing scattered component information, and committing to high-effort modeling before fundamental layout decisions were settled. Changes in footprint, equipment, or configuration could mean repeated revisions before the design was ready for production.</p>
-    </div>
-    <div class="biospherix-flow">
-      <span class="step">Client Requirements</span>
-      <span class="arrow">&darr;</span>
-      <span class="step">Manual Interpretation</span>
-      <span class="arrow">&darr;</span>
-      <span class="step">CAD / Blender Model</span>
-      <span class="arrow">&darr;</span>
-      <span class="step">Client Change</span>
-      <span class="arrow">&darr;</span>
-      <span class="step">Rebuild + Rerender</span>
-    </div>
-   </div>
-  </section>
-
-  <section class="biospherix-section biospherix-bridge">
-    <div class="wrap">
-      <div class="biospherix-bridge-head">
-        <span class="eyebrow">Early Product Direction</span>
-        <h2>Making the planning problem tangible.</h2>
-        <p class="copy">Before building the full planner, I explored how the workflow could become a clearer, more visual planning experience: one that made components, space, and system information easier to understand before high-effort modeling began.</p>
-      </div>
-      <figure class="biospherix-bridge-figure">
-        <img src="assets/biospherix-card-1.png" alt="Early BioSpherix product direction exploring a more visual planning interface concept" loading="lazy" decoding="async">
-        <figcaption>Early product direction translating the planning problem into a more tangible interface concept.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="biospherix-section wrap">
-    <span class="eyebrow">02 / Design Requirements</span>
-    <h2>What would actually help?</h2>
-    <div class="biospherix-argument-grid">
-      <div class="block">
-        <span class="req">REQ 01</span>
-        <h3>Select real components</h3>
-        <p>Choose chambers, controllers, and supporting equipment from a structured library.</p>
-      </div>
-      <div class="block">
-        <span class="req">REQ 02</span>
-        <h3>Test configurations visually</h3>
-        <p>Place components on a scaled 2D planning surface before committing to CAD.</p>
-      </div>
-      <div class="block">
-        <span class="req">REQ 03</span>
-        <h3>See the system update</h3>
-        <p>Track footprint, chamber count, gas requirements, weight, and pricing as the configuration changes.</p>
-      </div>
-      <div class="block">
-        <span class="req">REQ 04</span>
-        <h3>Carry the work forward</h3>
-        <p>Turn the configured system into a printable proposal for early client communication.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-section wrap">
-    <span class="eyebrow">03 / System Model</span>
-    <h2>Three parts. One planning workflow.</h2>
-    <div class="biospherix-model-grid">
-      <figure class="biospherix-model-figure">
-        <img src="assets/biospherix-card-2.png" alt="BioSpherix Layout Planner interface view supporting the three-part system model" loading="lazy" decoding="async">
-      </figure>
-      <div class="biospherix-diagram-3 biospherix-diagram-3--stack">
-        <div class="node">
-          <span class="num">01</span>
-          <span class="label">Component Library</span>
-          <span class="action">Choose equipment</span>
-        </div>
-        <div class="sep" aria-hidden="true">&darr;</div>
-        <div class="node">
-          <span class="num">02</span>
-          <span class="label">Planning Canvas</span>
-          <span class="action">Arrange system</span>
-        </div>
-        <div class="sep" aria-hidden="true">&darr;</div>
-        <div class="node">
-          <span class="num">03</span>
-          <span class="label">Live Readout</span>
-          <span class="action">Review impact</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-section wrap">
-    <span class="eyebrow">Prototype Review + Iteration</span>
-    <h2>Feedback changed the product.</h2>
-    <div class="biospherix-review-evidence">
-      <figure class="biospherix-review-lead">
-        <img src="assets/biospherix-prototype-review-call.png" alt="Working prototype review call discussing the BioSpherix Layout Planner" loading="lazy" decoding="async">
-        <figcaption><strong>Working prototype review</strong><span>Reviewing the early planner turned conversation into concrete functional requirements.</span></figcaption>
-      </figure>
-      <div class="biospherix-review-notes">
-        <figure>
-          <img src="assets/biospherix-feedback-notes-01.jpg" alt="Handwritten prototype feedback notes for the BioSpherix Layout Planner, page one" loading="lazy" decoding="async">
-          <figcaption><strong>Feedback artifact 01</strong><span>Capturing immediate usability and workflow changes.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/biospherix-feedback-notes-02.jpg" alt="Handwritten prototype feedback notes for the BioSpherix Layout Planner, page two" loading="lazy" decoding="async">
-          <figcaption><strong>Feedback artifact 02</strong><span>Translating observations into the next build.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-    <div class="biospherix-before-after">
-      <div class="biospherix-ba-head">
-        <span>Before feedback</span>
-        <span aria-hidden="true"></span>
-        <span>After feedback</span>
-      </div>
-      <div class="biospherix-ba-row"><span class="before">Static component library</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="after">Add and remove components</span></div>
-      <div class="biospherix-ba-row"><span class="before">Fixed component details</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="after">Editable component cards</span></div>
-      <div class="biospherix-ba-row"><span class="before">Limited categories</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="after">New category creation</span></div>
-      <div class="biospherix-ba-row"><span class="before">&ldquo;Bench configuration&rdquo;</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="after">&ldquo;System configuration&rdquo;</span></div>
-      <div class="biospherix-ba-row"><span class="before">Placeholder identity</span><span class="arrow" aria-hidden="true">&rarr;</span><span class="after">BioSpherix branding</span></div>
-    </div>
-  </section>
-
-  <section class="biospherix-section biospherix-climax wrap">
-    <span class="eyebrow">04 / Working Prototype</span>
-    <h2>From requirements to a configured system.</h2>
-    <p class="copy">The final prototype combines a component library, scaled floor canvas, and live system readout so early configuration decisions can happen in one place.</p>
-    <span class="biospherix-tech-label">Functional Prototype &middot; Configuration View</span>
-    <figure class="biospherix-feature-full">
-      <img src="assets/biospherix-layout-planner-working-interface.png" alt="Working BioSpherix Layout Planner interface with components placed on the floor plan" loading="lazy" decoding="async">
-    </figure>
-    <div class="biospherix-callouts">
-      <div class="callout">
-        <span class="num">01</span>
-        <h4>Component Library</h4>
-        <p>Real system components organized for faster selection.</p>
-      </div>
-      <div class="callout">
-        <span class="num">02</span>
-        <h4>Planning Canvas</h4>
-        <p>A scaled 2D workspace for arranging the system before 3D modeling.</p>
-      </div>
-      <div class="callout">
-        <span class="num">03</span>
-        <h4>Live Readout</h4>
-        <p>Footprint, chambers, gas requirements, weight, and pricing update with the configuration.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-section wrap">
-    <span class="eyebrow">Output</span>
-    <h2>The layout doesn&rsquo;t end on the canvas.</h2>
-    <p class="copy">Once configured, the system can be translated into a printable proposal that carries the layout, selected components, system readout, gas requirements, and pricing into a format for early client communication.</p>
-    <figure class="biospherix-proposal">
-      <img src="assets/biospherix-layout-planner-print-proposal.png" alt="Printable BioSpherix proposal output generated from the configured system layout" loading="lazy" decoding="async">
-    </figure>
-    <div class="biospherix-flow-inline">
-      <span class="step">Client Requirements</span>
-      <span class="arrow" aria-hidden="true">&rarr;</span>
-      <span class="step">System Configuration</span>
-      <span class="arrow" aria-hidden="true">&rarr;</span>
-      <span class="step">Live Readout</span>
-      <span class="arrow" aria-hidden="true">&rarr;</span>
-      <span class="step">Printable Proposal</span>
-    </div>
-  </section>
-
-  <section class="biospherix-ai">
-    <div class="wrap">
-      <span class="eyebrow">05 / AI-Assisted Build</span>
-      <h2>AI accelerated the build. The workflow defined the product.</h2>
-      <p>Research with Nihar shaped the problem. His feedback shaped the requirements. I used AI-assisted coding to prototype, test, and iterate the interface quickly while keeping product decisions grounded in the real workflow.</p>
-      <div class="biospherix-ai-flow">
-        <span class="step">Human Research</span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
-        <span class="step">Design Decisions</span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
-        <span class="step">AI-Assisted Implementation</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="biospherix-outcome wrap">
-    <span class="eyebrow">Outcome</span>
-    <h2>A clearer starting point for a complex workflow.</h2>
-    <p>Design Your Lab became a functional planning prototype that gives a mechanical engineer a clearer way to move from client requirements to system configuration and proposal output before committing to production-level CAD or Blender work.</p>
-    <p>The project taught me how to turn one person&rsquo;s specialized workflow into a usable product system, use feedback as functional requirements, and direct AI toward implementation without letting it define the problem.</p>
-    <div class="biospherix-nav">
-      <a href="#pili">&larr; Previous: Pili</a>
-      <a href="#wisdom">Next: SCAD x Wisdom ATL Eyewear &rarr;</a>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============================ WISDOM — LOOKBOOK-INSPIRED CASE STUDY ============================ -->
-<main id="wisdom-view" hidden>
-
-  <section class="wisdom-hero">
-    <div class="wrap wisdom-hero-grid">
-      <div class="wisdom-hero-text">
-        <a href="#work" class="wisdom-back">&larr; Back to Selected Work</a>
-        <span class="eyebrow">SCAD x Wisdom ATL</span>
-        <h1>Wisdom ATL Eyewear</h1>
-        <p class="subtitle">A three-frame eyewear, packaging, visual merchandising, and retail storytelling system.</p>
-        <p class="desc">This collaboration translated Wisdom ATL&rsquo;s surreal, playful, and premium brand language into a buyer-facing eyewear system spanning frame families, physical prototyping, packaging, campaign thinking, merchandising, and lookbook direction.</p>
-        <dl class="wisdom-editorial-meta">
-          <div><dt>Project Type</dt><dd>Product, Packaging &amp; Visual Merchandising</dd></div>
-          <div><dt>Timeline</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Product Concepting, Packaging Design, Visual Merchandising, Retail Pitch</dd></div>
-          <div><dt>Tools</dt><dd>Figma, Adobe Suite, 3D Visualization, Physical Prototyping</dd></div>
-        </dl>
-      </div>
-      <div class="wisdom-hero-visual">
-        <button class="wisdom-lookbook-preview" id="open-wisdom-lookbook" type="button" aria-haspopup="dialog" aria-controls="wisdom-lookbook-modal" aria-label="Open the Wisdom ATL lookbook">
-          <img class="wisdom-lookbook-cover-img" src="assets/wisdom-lookbook-cover.jpg" alt="Wisdom ATL lookbook cover" loading="eager" decoding="async">
-          <span class="wisdom-lookbook-caption">
-            <span>Full Lookbook</span>
-            <strong>Product &middot; Packaging &middot; Campaign &middot; Retail</strong>
-          </span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-overview">
-    <div class="wrap">
-      <div class="wisdom-overview-head">
-        <div>
-          <span class="eyebrow">Overview</span>
-          <h2>The collaboration</h2>
-        </div>
-        <p>Wisdom ATL is an Atlanta-based artwear brand known for surreal design, cultural nuance, and a balance between stoic identity and childlike attitude. The project asked us to extend that world into eyewear, packaging, merchandising, and retail storytelling.</p>
-      </div>
-      <div class="wisdom-overview-cards">
-        <div class="card">
-          <span class="tag">Challenge</span>
-          <h3>Bold, but retail-ready</h3>
-          <p>Create eyewear concepts that felt bold enough to stand apart, but polished enough to exist in a premium retail setting.</p>
-        </div>
-        <div class="card">
-          <span class="tag">My Contribution</span>
-          <h3>Product to buyer pitch</h3>
-          <p>I contributed to product concepting, packaging directions, physical prototyping, visual merchandising, and the buyer-facing lookbook system.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-chapters">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Product System</span>
-        <h2>Three frame families</h2>
-        <p>The final system organized Wisdom&rsquo;s eyewear into three retail roles: a flagship statement frame, a sport-driven guard frame, and a more refined everyday frame.</p>
-      </div>
-      <div class="wisdom-chapter-grid">
-        <div class="wisdom-frame-card">
-          <div class="wisdom-frame-visual">
-            <img src="assets/wisdom-wsdm-one-hero.png" alt="WSDM ONE flagship eyewear render" loading="lazy" decoding="async">
-          </div>
-          <div class="wisdom-frame-text">
-            <span class="wisdom-frame-role">Statement / Face Jewelry</span>
-            <h3>WSDM ONE</h3>
-            <p>A flagship shield frame where the Wisdom wordmark becomes part of the structure. Designed as a statement piece that reads closer to wearable art than traditional eyewear.</p>
-          </div>
-        </div>
-        <div class="wisdom-frame-card">
-          <div class="wisdom-frame-visual">
-            <img src="assets/wisdom-arq-sports-hero.png" alt="ARQ Sports eyewear render" loading="lazy" decoding="async">
-          </div>
-          <div class="wisdom-frame-text">
-            <span class="wisdom-frame-role">Sport / Guard Structure</span>
-            <h3>ARQ Sports / Helmet Frame RB</h3>
-            <p>A sport-driven frame inspired by football helmet language, protective rails, wraparound coverage, and bold colorway energy.</p>
-          </div>
-        </div>
-        <div class="wisdom-frame-card">
-          <div class="wisdom-frame-visual">
-            <img src="assets/wisdom-arq-daily-hero.png" alt="ARQ Daily eyewear render" loading="lazy" decoding="async">
-          </div>
-          <div class="wisdom-frame-text">
-            <span class="wisdom-frame-role">Everyday / Premium</span>
-            <h3>ARQ Daily / Helmet Frame QB</h3>
-            <p>A more restrained frame family that translates the same helmet-inspired DNA into a softer everyday silhouette.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-strategy">
-    <div class="wrap">
-      <span class="eyebrow">Strategy</span>
-      <h2>Finding Wisdom&rsquo;s retail position</h2>
-      <p>The brand strategy explored how Wisdom could sit between expressive fashion eyewear and restrained premium frames. That position shaped the form language, material cues, colorways, packaging, and merchandising system.</p>
-      <figure class="wisdom-artifact">
-        <img src="assets/wisdom-brand-strategy-board.png" alt="Wisdom ATL brand strategy board: playful, whimsical, restrained positioning" loading="lazy" decoding="async">
-        <figcaption>Brand strategy: playful, whimsical, restrained.</figcaption>
-      </figure>
-      <figure class="wisdom-artifact">
-        <img src="assets/wisdom-competitor-landscape.png" alt="Wisdom ATL competitor landscape map" loading="lazy" decoding="async">
-        <figcaption>Competitor landscape: expressive fashion eyewear vs. restrained premium frames.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="wisdom-development">
-    <div class="wrap">
-      <span class="eyebrow">Process</span>
-      <h2>From visual language to wearable form</h2>
-      <p>The frame development moved between logo-as-structure, shield silhouettes, helmet-inspired guard details, and physical tests. The goal was to make the frames feel like brand objects, not generic sunglasses.</p>
-      <div class="wisdom-process-grid">
-        <figure class="lead">
-          <img src="assets/wisdom-wsdm-one-sketches.png" alt="WSDM ONE logo-as-structure frame sketch" loading="lazy" decoding="async">
-          <figcaption>Logo-as-structure exploration using Wisdom&rsquo;s wordmark as part of the frame language.</figcaption>
-        </figure>
-        <figure class="support">
-          <img src="assets/wisdom-arq-sports-sketches.png" alt="ARQ Sports shield frame sketch" loading="lazy" decoding="async">
-          <figcaption>ARQ Sports sketch exploring material, lens, hinge, and temple details.</figcaption>
-        </figure>
-        <figure class="support">
-          <img src="assets/wisdom-arq-sports-colorways.png" alt="ARQ Sports colorway and 3D model exploration" loading="lazy" decoding="async">
-          <figcaption>Colorway and 3D model exploration for the shield frame direction.</figcaption>
-        </figure>
-      </div>
-      <div class="wisdom-fit-grid">
-        <figure>
-          <img class="is-photo" src="assets/wisdom-prototype-parts.jpeg" alt="Wisdom prototype parts, lens and frame pieces" loading="lazy" decoding="async">
-          <figcaption>Prototype parts</figcaption>
-        </figure>
-        <figure>
-          <img class="is-photo" src="assets/wisdom-fit-test-front.jpeg" alt="Physical eyewear prototype front fit test" loading="lazy" decoding="async">
-          <figcaption>Front fit test</figcaption>
-        </figure>
-        <figure>
-          <img class="is-photo" src="assets/wisdom-fit-test-side.jpeg" alt="Physical eyewear prototype side fit test" loading="lazy" decoding="async">
-          <figcaption>Side fit test</figcaption>
-        </figure>
-        <figure>
-          <img class="is-photo" src="assets/wisdom-fit-test-solid-prototype.jpeg" alt="Early solid frame prototype fit test" loading="lazy" decoding="async">
-          <figcaption>Early silhouette test</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-retail">
-    <div class="wrap">
-      <div class="wisdom-retail-head">
-        <span class="eyebrow">Retail System</span>
-        <h2>Packaging and retail world</h2>
-        <p>The eyewear system expanded into packaging, collector-style cases, social moments, and display concepts that could support a buyer-facing pitch.</p>
-      </div>
-      <div class="wisdom-retail-grid">
-        <figure>
-          <img src="assets/wisdom-arq-sports-packaging-sketches.png" alt="ARQ Sports helmet-inspired packaging sketches" loading="lazy" decoding="async">
-          <figcaption>ARQ Sports packaging sketches exploring cases, pouches, and collector formats.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/wisdom-wsdm-one-packaging-sketches.png" alt="WSDM ONE packaging sketches" loading="lazy" decoding="async">
-          <figcaption>WSDM ONE packaging sketches exploring box, pouch, tag, and case systems.</figcaption>
-        </figure>
-      </div>
-      <div class="wisdom-retail-grid">
-        <figure>
-          <img src="assets/wisdom-arq-sports-packaging-system.png" alt="ARQ Sports helmet-inspired packaging concept" loading="lazy" decoding="async">
-          <figcaption>Helmet-inspired packaging concept.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/wisdom-wsdm-one-bag-packaging.png" alt="WSDM ONE statement packaging concept with chain and eyewear detail" loading="lazy" decoding="async">
-          <figcaption>Statement packaging concept with chain and eyewear detail.</figcaption>
-        </figure>
-      </div>
-      <figure class="wisdom-retail-climax">
-        <img src="assets/wisdom-hands-retail-display.png" alt="Visual merchandising display concept held in hands" loading="lazy" decoding="async">
-        <figcaption>Visual merchandising display concept &mdash; the eyewear as a stronger in-store brand moment.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="wisdom-campaign">
-    <div class="wrap wisdom-campaign-grid">
-      <div>
-        <span class="eyebrow">Campaign System</span>
-        <h2>Lookbook and campaign direction</h2>
-        <p>The final lookbook brought the product system together through frame introductions, colorways, MSRP and wholesale pricing, moodboards, social strategy, influencer strategy, reel storyboards, packaging, and merchandising.</p>
-        <button type="button" class="wisdom-campaign-cta wisdom-open-lookbook">View Lookbook &rarr;</button>
-      </div>
-      <div class="wisdom-campaign-visual">
-        <img src="assets/wisdom-lookbook-cover.jpg" alt="Wisdom ATL lookbook cover" loading="lazy" decoding="async"
-             onerror="this.style.display='none';this.parentElement.classList.add('img-error')">
-        <span class="fallback-mark" aria-hidden="true">WISDOM</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-presentation">
-    <div class="wrap">
-      <span class="eyebrow">Final Presentation</span>
-      <h2>From lookbook to client presentation</h2>
-      <p>The final phase of the Wisdom ATL collaboration brought the eyewear system into a client-facing presentation. Teams presented printed lookbooks, physical prototypes, packaging directions, and campaign systems to Wish ATL, showing how the work could live as both a product line and a retail story.</p>
-      <figure class="wisdom-artifact">
-        <img src="assets/wisdom-lookbook-pages/wisdom-final-presentation-01.jpg" alt="Wisdom ATL final class presentation with printed lookbooks and physical prototypes" loading="lazy" decoding="async">
-        <figcaption>Final class presentation with printed lookbooks, physical prototypes, and buyer-facing storytelling.</figcaption>
-      </figure>
-      <div class="wisdom-presentation-grid">
-        <figure>
-          <img src="assets/wisdom-lookbook-pages/wisdom-final-presentation-02.jpg" alt="Printed Wisdom ATL lookbook shown as a tangible retail artifact" loading="lazy" decoding="async">
-          <figcaption>The printed lookbook turned the product system into a tangible retail artifact.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/wisdom-lookbook-pages/wisdom-final-presentation-03.jpg" alt="Wisdom ATL physical prototypes, digital presentation, and printed lookbook shown together" loading="lazy" decoding="async">
-          <figcaption>Physical prototypes, digital presentation, and printed lookbook shown together.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/wisdom-lookbook-pages/wisdom-final-presentation-04.jpg" alt="Prototype try-on of Wisdom ATL eyewear" loading="lazy" decoding="async">
-          <figcaption>Prototype try-ons helped the frames feel like wearable brand objects.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="wisdom-outcome">
-    <div class="wrap">
-      <span class="eyebrow">Outcome</span>
-      <h2>Outcome</h2>
-      <p>The project resulted in a retail-facing eyewear system spanning brand strategy, three frame families, physical prototyping, packaging directions, visual merchandising concepts, campaign thinking, lookbook design, and buyer pitch materials.</p>
-      <div class="wisdom-final-nav">
-        <a href="#biospherix">&larr; Previous: Design Your Lab</a>
-        <a href="#behind-the-build">Next: Behind the Build &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- LOOKBOOK MODAL -->
-  <div class="wisdom-lookbook-modal" id="wisdom-lookbook-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wisdom-lookbook-title">
-    <div class="wisdom-lookbook-modal-backdrop" data-close-lookbook></div>
-    <div class="wisdom-lookbook-modal-panel" role="document">
-      <div class="wisdom-lookbook-modal-header">
-        <div>
-          <span class="eyebrow">Wisdom ATL Lookbook</span>
-          <h2 id="wisdom-lookbook-title">Full lookbook</h2>
-        </div>
-        <button class="wisdom-lookbook-close" id="close-wisdom-lookbook" type="button" aria-label="Close lookbook">&times;</button>
-      </div>
-      <div class="wisdom-flipbook">
-        <div class="wisdom-flipbook-stage" id="wisdom-lookbook-stage" aria-live="polite"></div>
-        <div class="wisdom-flipbook-controls">
-          <button type="button" class="wisdom-flipbook-btn" id="wisdom-lookbook-prev" aria-label="Previous page">&larr;</button>
-          <span class="wisdom-flipbook-count" id="wisdom-lookbook-count">Page 1 of 82</span>
-          <button type="button" class="wisdom-flipbook-btn" id="wisdom-lookbook-next" aria-label="Next page">&rarr;</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</main>
-
-<!-- ============================ BEHIND THE BUILD — META-PROJECT CASE STUDY ============================ -->
-<main id="behind-the-build-view" hidden>
-
-  <section class="build-hero">
-    <div class="wrap build-hero-grid">
-      <a href="#work" class="project-back">&larr; Back to Selected Work</a>
-      <span class="eyebrow">The Meta Project &middot; Portfolio 2026</span>
-      <div class="build-hero-accent" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <h1>Behind the Build</h1>
-      <p class="build-hero-statement">I didn&rsquo;t want to make another portfolio template. I wanted to make a small part of the internet that felt like me.</p>
-      <p class="copy">This site became a design project of its own: a record of visual decisions, AI conversations, rejected directions, system architecture, code, commits, and the process of turning organized chaos into something clear, playful, and intentional.</p>
-      <dl class="build-meta">
-        <div><dt>Project</dt><dd>Personal Portfolio Website</dd></div>
-        <div><dt>My Role</dt><dd>Creative Direction &middot; UX/UI &middot; Visual Design &middot; AI Direction &middot; Front-End Implementation</dd></div>
-        <div><dt>Built With</dt><dd>Figma Thinking &middot; Claude &middot; HTML/CSS/JavaScript &middot; GitHub &middot; GitHub Pages</dd></div>
-        <div><dt>Status</dt><dd>Living Project &middot; 2026</dd></div>
-      </dl>
-      <a href="https://github.com/Niharika12002/niharikajain.portfolio" class="build-github-link" target="_blank" rel="noopener noreferrer">View GitHub Repository &nearr;</a>
-    </div>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">00 / The Brief</span>
-    <h2>Not another portfolio template.</h2>
-    <p class="copy">I needed the portfolio to do two things at once: make my work easy for recruiters to understand and still feel unmistakably personal. I wanted it to reflect the way I design, turning complexity into something clear, calm, playful, and intentional.</p>
-    <p class="copy">The challenge was not simply building a website. It was finding the balance between personality and usability, multidisciplinary range and clarity, AI assistance and human creative control.</p>
-    <div class="build-requirements">
-      <div class="row"><span class="n">01</span><span class="label">Recruiter-friendly</span></div>
-      <div class="row"><span class="n">02</span><span class="label">Personal, not performative</span></div>
-      <div class="row"><span class="n">03</span><span class="label">Multidisciplinary without feeling scattered</span></div>
-      <div class="row"><span class="n">04</span><span class="label">Playful without becoming childish</span></div>
-      <div class="row"><span class="n">05</span><span class="label">Built with AI, directed by a human</span></div>
-    </div>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">01 / Visual Evolution</span>
-    <h2>The visual direction had to be earned.</h2>
-    <p class="copy">The first direction explored a digital scrapbook, desktop archive, and organized-chaos aesthetic. It was playful, but over time the system became too card-heavy, too shadow-heavy, and too visibly AI-generated. The personality was being added through decoration rather than built into the design itself.</p>
-    <div class="build-evolution">
-      <div class="build-evolution-initial">
-        <span class="stage-label">Initial Direction</span>
-        <p class="loose-list">
-          <span>Digital scrapbook</span>
-          <span>Desktop archive</span>
-          <span>Folder cards</span>
-          <span>Tape</span>
-          <span>Doodles</span>
-          <span>Organized chaos</span>
-        </p>
-      </div>
-      <div class="build-evolution-arrow" aria-hidden="true">&darr;</div>
-      <div class="build-evolution-friction">
-        <span class="stage-label">What Didn&rsquo;t Work</span>
-        <ul class="stark-list">
-          <li>Too many cards.</li>
-          <li>Too many shadows.</li>
-          <li>Too AI-generated.</li>
-          <li>Too controlled.</li>
-          <li>Playful copy on a generic structure.</li>
-        </ul>
-      </div>
-      <div class="build-evolution-arrow" aria-hidden="true">&darr;</div>
-      <div class="build-evolution-final">
-        <span class="stage-label">Final Direction</span>
-        <ul class="composed-list">
-          <li><span class="chip chip--marigold" aria-hidden="true"></span>Warm paper</li>
-          <li><span class="chip chip--terracotta" aria-hidden="true"></span>Subtle grid</li>
-          <li><span class="chip chip--olive" aria-hidden="true"></span>Strong color blocking</li>
-          <li><span class="chip chip--teal" aria-hidden="true"></span>Editorial composition</li>
-          <li><span class="chip" aria-hidden="true"></span>Small moments of imperfection</li>
-          <li><span class="chip" aria-hidden="true"></span>Clear recruiter-facing UX</li>
-        </ul>
-      </div>
-    </div>
-    <p class="build-quote">The goal was never to make the portfolio messy. It was to make it feel alive.</p>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">02 / AI Direction Log</span>
-    <h2>AI generated options. I directed the system.</h2>
-    <p class="copy">I used AI throughout the project for implementation, iteration, debugging, layout exploration, and critique. But the workflow was never prompt &rarr; output &rarr; accept. The actual process was a loop of direction, judgment, resistance, and revision.</p>
-    <div class="build-ai-flow">
-      <div class="ai-flow-minor">
-        <span class="step">Prompt</span>
-        <span class="arrow">&rarr;</span>
-        <span class="step">AI Output</span>
-      </div>
-      <div class="ai-flow-arrow-down" aria-hidden="true">&darr;</div>
-      <div class="ai-flow-critique">
-        <span class="critique-label">Human Critique</span>
-      </div>
-      <div class="ai-flow-arrow-down" aria-hidden="true">&darr;</div>
-      <div class="ai-flow-minor">
-        <span class="step">Redirection</span>
-        <span class="arrow">&rarr;</span>
-        <span class="step">Revision</span>
-        <span class="arrow">&rarr;</span>
-        <span class="step">Decision</span>
-      </div>
-    </div>
-    <p class="build-emphasis">The value was not asking AI to design for me. It was learning how to articulate what felt wrong, define what better meant, and keep creative control through iteration.</p>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">03 / Records of Resistance</span>
-    <h2>Technically correct. Creatively wrong.</h2>
-    <p class="copy">I kept a record of moments where AI produced something functional, polished, or plausible, but wrong for the project. Those moments became a way of documenting taste, judgment, and creative resistance.</p>
-    <div class="build-resistance">
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">01</span>Too Shadow-Heavy</span>
-        <span class="what">The output looked polished, but the visual language felt generic and overly generated.</span>
-        <span class="decision">Rejected</span>
-      </div>
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">02</span>Too Many Cards</span>
-        <span class="what">Every idea was being placed inside another rounded rectangle.</span>
-        <span class="decision">Simplified</span>
-      </div>
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">03</span>Playful Copy on a Boring Layout</span>
-        <span class="what">The words had personality. The design did not.</span>
-        <span class="decision">Redirected</span>
-      </div>
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">04</span>Scrapbook Becoming Childish</span>
-        <span class="what">The organized-chaos idea was pushed too far.</span>
-        <span class="decision">Pulled Back</span>
-      </div>
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">05</span>AI Inventing Meaning for an Image It Hadn&rsquo;t Inspected</span>
-        <span class="what">Specific visual claims were being made without visual evidence.</span>
-        <span class="decision">Corrected</span>
-      </div>
-      <div class="build-resistance-row">
-        <span class="issue"><span class="issue-num">06</span>Decoration Before Structure</span>
-        <span class="what">Personality was being added through stickers, shadows, and effects instead of hierarchy and composition.</span>
-        <span class="decision">Rebuilt</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">04 / System Architecture</span>
-    <h2>One site. One file. Multiple project worlds.</h2>
-    <p class="copy">The final portfolio lives inside a single index.html with hash-based routing. Each project has its own visual identity while sharing one design system, navigation structure, responsive framework, and deployment workflow.</p>
-    <div class="build-architecture-split">
-      <div class="build-architecture-col">
-        <span class="col-label">System Architecture</span>
-        <span class="col-sub">How the website is structured</span>
-        <div class="build-architecture-flow">
-          <span class="step">One index.html</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">Hash-Based Routing</span>
-        </div>
-        <div class="build-architecture-tree">
-          <span class="root">Home</span>
-          <ul>
-            <li><strong>Pili</strong><span>Physical + digital product system</span></li>
-            <li><strong>Design Your Lab</strong><span>UX + AI-assisted working software</span></li>
-            <li><strong>Wisdom ATL</strong><span>Product + brand + retail experience</span></li>
-            <li><strong>Behind the Build</strong><span>Portfolio as a design project</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="build-architecture-col build-architecture-col--workflow">
-        <span class="col-label">Build Workflow</span>
-        <span class="col-sub">How the website is made</span>
-        <div class="build-architecture-flow">
-          <span class="step">Visual Direction</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">AI-Assisted Implementation</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">Human Critique</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">Revision</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">GitHub</span>
-          <span class="arrow">&darr;</span>
-          <span class="step">GitHub Pages</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="build-section wrap">
-    <span class="eyebrow">05 / The Record</span>
-    <h2>The repository became part of the process.</h2>
-    <p class="copy">I used GitHub not only to host the site, but to preserve the evolution of the project: changes in structure, rejected directions, merged project pages, case study rebuilds, live prototype links, and the final recruiter-facing system.</p>
-    <ul class="build-timeline">
-      <li>Initial portfolio structure</li>
-      <li>Explored digital scrapbook / organized chaos</li>
-      <li>Reduced heavy shadows and generic AI aesthetics</li>
-      <li>Merged project pages into one index.html</li>
-      <li class="is-milestone">Built the Pili case study</li>
-      <li class="is-milestone">Rebuilt Wisdom as a custom retail / lookbook experience</li>
-      <li class="is-milestone">Rebuilt Design Your Lab as a research &rarr; testing &rarr; working product story</li>
-      <li class="is-milestone">Added live prototype + GitHub proof</li>
-      <li class="is-milestone">Elevated Behind the Build into the meta project</li>
-      <li>Final recruiter pass</li>
-    </ul>
-    <a href="https://github.com/Niharika12002/niharikajain.portfolio" class="build-repo-link" target="_blank" rel="noopener noreferrer">View the portfolio repository &nearr;</a>
-  </section>
-
-  <section class="build-outcome wrap">
-    <span class="eyebrow">Takeaway</span>
-    <h2>The portfolio became proof of the process.</h2>
-    <p class="copy">The final website is not just a container for my work. It is evidence of how I think: how I make decisions, challenge generic outputs, connect visual direction to system logic, work with AI critically, and carry an idea through implementation.</p>
-    <p class="build-hero-statement">Three projects show what I design.<br>Behind the Build shows how I direct, decide, and build with AI.</p>
-    <div class="build-final-nav">
-      <a href="#wisdom">&larr; Previous: SCAD x Wisdom ATL Eyewear</a>
-      <a href="#work">Back to Selected Work</a>
-    </div>
-  </section>
-
-</main>
-
-<!-- ============================================================ FOOTER ============================================================ -->
-<footer>
-  <div class="wrap">
-    <div class="foot-minimal">
-      <div class="foot-brand">
-        <span>&copy; <span id="yr"></span> Niharika Jain</span>
-        <p>Designed and built by Niharika Jain.</p>
-      </div>
-      <p class="foot-location">Atlanta, GA &middot; Mumbai, IN</p>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // ── Current year ──
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  // ── Scroll reveal ──
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce && 'IntersectionObserver' in window){
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-    },{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
-  }
-
-  // ── Navbar state management ──
-  // Homepage: header is position:absolute and scrolls away with the hero.
-  // Project routes: header gets .nav-project → position:fixed + white bg.
-  const siteHeader = document.getElementById('site-header');
-
-  function updateNavState() {
-    const hash = window.location.hash;
-    const projectHashes = Object.keys(projectViews);
-    const isProject = projectHashes.includes(hash);
-
-    if (isProject) {
-      siteHeader.classList.add('nav-project');
-    } else {
-      siteHeader.classList.remove('nav-project');
-    }
-  }
-
-  // ── Hash-based routing ──
-  const homeView = document.getElementById('home-view');
-  const siteTitle = 'Niharika Jain — Designer, Storyteller, Systems Thinker';
-
-  const projectViews = {
-    '#pili':             { el: document.getElementById('pili-view'),             title: 'Pili — Niharika Jain' },
-    '#biospherix':       { el: document.getElementById('biospherix-view'),       title: 'BioSpherix Layout Planner — Niharika Jain' },
-    '#wisdom':           { el: document.getElementById('wisdom-view'),           title: 'SCAD x Wisdom ATL Eyewear — Niharika Jain' },
-    '#behind-the-build': { el: document.getElementById('behind-the-build-view'), title: 'Behind the Build — Niharika Jain' }
-  };
-
-  function renderRoute() {
-    const hash = window.location.hash;
-    const activeProject = projectViews[hash];
-
-    homeView.hidden = !!activeProject;
-    Object.values(projectViews).forEach(({ el }) => {
-      el.hidden = (el !== (activeProject && activeProject.el));
-    });
-
-    if (activeProject) {
-      document.title = activeProject.title;
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    } else {
-      document.title = siteTitle;
-      if (hash === '#top' || !hash || hash === '#') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      } else {
-        requestAnimationFrame(() => {
-          const target = document.querySelector(hash);
-          if (target) target.scrollIntoView({ behavior: 'auto' });
-        });
-      }
-    }
-
-    updateNavState();
-  }
-
-  window.addEventListener('hashchange', renderRoute);
-  renderRoute();
-
-  // ── Reduced-motion accessibility ──
-  (function () {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const charImg = document.getElementById('hero-character-img');
-    if (prefersReduced && charImg) {
-      charImg.alt = 'Portrait of Niharika Jain.';
-    }
-  })();
-
-  // ── Cursor photo trail ──
-  (function () {
-    // Only activate on desktop with a fine pointer and no reduced-motion preference
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-    const hasHover = window.matchMedia('(hover: hover)').matches;
-    const isWideEnough = () => window.innerWidth >= 900;
-
-    if (prefersReduced || !hasFinePointer || !hasHover) return;
-
-    const portraitZone = document.getElementById('hero-portrait-zone');
-    const trailLayer = document.getElementById('hero-trail-layer');
-    const hint = document.getElementById('hero-hint');
-    if (!portraitZone || !trailLayer) return;
-
-    // Photo sequence — cycled, not random
-    const PHOTOS = [
-      'assets/art.JPG',
-      'assets/city.JPG',
-      'assets/flower.JPG',
-      'assets/food.JPG',
-      'assets/ginger.JPG',
-      'assets/museum.JPG',
-      'assets/sky.JPG',
-    ];
-
-    // Landscape vs portrait aspect ratios — drives card dimensions
-    const LANDSCAPE = new Set(['assets/art.JPG', 'assets/sky.JPG']);
-
-    // Fixed rotation sequence (degrees)
-    const ROTATIONS = [-4, 3, -2, 4, -3, 2, 0];
-
-    const MAX_ACTIVE = 4;
-    const MIN_DISTANCE = 88;   // px between spawn points
-    const MIN_INTERVAL = 120;  // ms between spawns
-
-    let photoIndex = 0;
-    let rotIndex = 0;
-    let activeCards = [];
-    let lastSpawnX = null;
-    let lastSpawnY = null;
-    let lastSpawnTime = 0;
-    let hintDismissed = false;
-
-    // ── Preload photos after page load (best-effort, non-blocking) ──
-    const loadedCache = new Map();
-
-    function preloadPhotos() {
-      PHOTOS.forEach((src) => {
-        if (loadedCache.has(src)) return;
-        const img = new Image();
-        loadedCache.set(src, false);
-        img.onload = () => loadedCache.set(src, true);
-        img.onerror = () => loadedCache.delete(src);
-        img.src = src;
-      });
-    }
-
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(preloadPhotos, { timeout: 3000 });
-    } else {
-      setTimeout(preloadPhotos, 2000);
-    }
-
-    portraitZone.addEventListener('pointerenter', preloadPhotos, { once: true, passive: true });
-
-    function isLoaded(src) {
-      return loadedCache.get(src) === true;
-    }
-
-    function removeCard(card) {
-      if (card && card.parentNode === trailLayer) card.remove();
-      activeCards = activeCards.filter((item) => item !== card);
-    }
-
-    function spawnCard(x, y) {
-      if (!isWideEnough()) return;
-
-      const src = PHOTOS[photoIndex % PHOTOS.length];
-      photoIndex++;
-
-      // Skip if image not yet loaded — don't show broken card
-      if (!isLoaded(src)) return;
-
-      const rot = ROTATIONS[rotIndex % ROTATIONS.length];
-      rotIndex++;
-
-      // Card dimensions based on orientation
-      const isLandscape = LANDSCAPE.has(src);
-      const cardW = isLandscape
-        ? Math.round(140 + Math.random() * 24)   // 140–164px
-        : Math.round(120 + Math.random() * 20);  // 120–140px
-      const cardH = isLandscape
-        ? Math.round(cardW * 0.67)
-        : Math.round(cardW * 1.32);
-
-      // Clamp spawn so card stays inside the portrait zone
-      const zoneRect = portraitZone.getBoundingClientRect();
-      const layerRect = trailLayer.getBoundingClientRect();
-
-      // x/y are relative to the viewport; convert to layer-local coords
-      const lx = x - layerRect.left;
-      const ly = y - layerRect.top;
-
-      // Center the card on cursor, then clamp within zone (with margin)
-      const margin = 12;
-      const clampedX = Math.min(
-        Math.max(lx - cardW / 2, margin),
-        layerRect.width - cardW - margin
-      );
-      const clampedY = Math.min(
-        Math.max(ly - cardH / 2, margin),
-        layerRect.height - cardH - margin
-      );
-
-      // Cull oldest card if at limit
-      if (activeCards.length >= MAX_ACTIVE) {
-        const oldest = activeCards[0];
-        // Immediate removal if somehow still attached
-        if (trailLayer.contains(oldest)) removeCard(oldest);
-        else activeCards.shift();
-      }
-
-      const card = document.createElement('div');
-      card.className = 'hero-trail-card';
-      card.style.left = clampedX + 'px';
-      card.style.top  = clampedY + 'px';
-      card.style.width  = cardW + 'px';
-      card.style.height = cardH + 'px';
-      card.style.transform = `rotate(${rot}deg) scale(0.84)`;
-      card.style.opacity = '0';
-
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = '';          // decorative
-      img.draggable = false;
-      card.appendChild(img);
-      trailLayer.appendChild(card);
-      activeCards.push(card);
-
-      // Dismiss hint after first card
-      if (!hintDismissed && hint) {
-        hintDismissed = true;
-        hint.classList.add('is-hidden');
-      }
-
-      // Entrance: scale + fade in
-      const ENTER_DURATION = 220;
-      const HOLD_DURATION  = 680;
-      const EXIT_DURATION  = 380;
-      const DRIFT_PX       = 14; // px upward drift during exit
-
-      let startTime = null;
-
-      function animateCard(ts) {
-        if (!startTime) startTime = ts;
-        const elapsed = ts - startTime;
-
-        if (elapsed < ENTER_DURATION) {
-          // Entering
-          const t = elapsed / ENTER_DURATION;
-          const eased = 1 - Math.pow(1 - t, 3); // ease-out-cubic
-          const scale = 0.84 + 0.16 * eased;
-          const opacity = eased;
-          card.style.transform = `rotate(${rot}deg) scale(${scale})`;
-          card.style.opacity = opacity;
-          requestAnimationFrame(animateCard);
-
-        } else if (elapsed < ENTER_DURATION + HOLD_DURATION) {
-          // Holding
-          card.style.transform = `rotate(${rot}deg) scale(1)`;
-          card.style.opacity = '1';
-          requestAnimationFrame(animateCard);
-
-        } else if (elapsed < ENTER_DURATION + HOLD_DURATION + EXIT_DURATION) {
-          // Exiting: drift up + fade
-          const t = (elapsed - ENTER_DURATION - HOLD_DURATION) / EXIT_DURATION;
-          const eased = t * t; // ease-in-quad
-          const opacity = 1 - eased;
-          const translateY = -DRIFT_PX * eased;
-          card.style.transform = `rotate(${rot}deg) scale(1) translateY(${translateY}px)`;
-          card.style.opacity = opacity;
-          requestAnimationFrame(animateCard);
-
-        } else {
-          // Remove from DOM — no stale nodes left behind
-          if (trailLayer.contains(card)) removeCard(card);
-        }
-      }
-
-      requestAnimationFrame(animateCard);
-    }
-
-    // ── Throttled pointer handler ──
-    function onPointerMove(event) {
-      if (!isWideEnough()) return;
-
-      const now = Date.now();
-      const cx = event.clientX;
-      const cy = event.clientY;
-
-      if (lastSpawnX !== null) {
-        const dx = cx - lastSpawnX;
-        const dy = cy - lastSpawnY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MIN_DISTANCE) return;
-      }
-      if (now - lastSpawnTime < MIN_INTERVAL) return;
-
-      lastSpawnX = cx;
-      lastSpawnY = cy;
-      lastSpawnTime = now;
-
-      spawnCard(cx, cy);
-    }
-
-    portraitZone.addEventListener('pointerenter', () => {
-      lastSpawnX = null;
-      lastSpawnY = null;
-      lastSpawnTime = 0;
-    }, { passive: true });
-    portraitZone.addEventListener('pointermove', onPointerMove, { passive: true });
-  })();
-
-  // ── Wisdom lookbook modal ──
-  const wisdomLookbookModal = document.getElementById('wisdom-lookbook-modal');
-  const wisdomLookbookClose = document.getElementById('close-wisdom-lookbook');
-  const wisdomStage = document.getElementById('wisdom-lookbook-stage');
-  const wisdomCount = document.getElementById('wisdom-lookbook-count');
-  const wisdomPrevBtn = document.getElementById('wisdom-lookbook-prev');
-  const wisdomNextBtn = document.getElementById('wisdom-lookbook-next');
-  let lastWisdomLookbookFocus = null;
-
-  const WISDOM_TOTAL_PAGES = 82;
-  let wisdomCurrentPage = 1;
-  let wisdomIsTurning = false;
-
-  function wisdomPagePad(n){ return String(n).padStart(3, '0'); }
-  function wisdomPageSrc(n){ return `assets/wisdom-lookbook-pages/wisdom-lookbook-page-${wisdomPagePad(n)}.webp`; }
-  function wisdomIsDesktopSpread(){ return window.matchMedia('(min-width: 760px)').matches; }
-
-  function wisdomGetSequence(){
-    if(wisdomIsDesktopSpread()){
-      const seq = [1];
-      for(let p = 2; p <= WISDOM_TOTAL_PAGES; p += 2) seq.push(p);
-      return seq;
-    }
-    const seq = [];
-    for(let p = 1; p <= WISDOM_TOTAL_PAGES; p++) seq.push(p);
-    return seq;
-  }
-
-  function wisdomNearestValidPage(seq, page){
-    let best = seq[0], bestDiff = Infinity;
-    for(const p of seq){ const d = Math.abs(p - page); if(d < bestDiff){ bestDiff = d; best = p; } }
-    return best;
-  }
-
-  function wisdomPreload(pageNumbers){
-    pageNumbers.forEach((n)=>{
-      if(n < 1 || n > WISDOM_TOTAL_PAGES) return;
-      const img = new Image();
-      img.src = wisdomPageSrc(n);
-    });
-  }
-
-  function wisdomMakePageFigure(n){
-    const figure = document.createElement('figure');
-    figure.className = 'wisdom-flipbook-page';
-    const img = document.createElement('img');
-    img.src = wisdomPageSrc(n);
-    img.alt = `Wisdom ATL lookbook, page ${n} of ${WISDOM_TOTAL_PAGES}`;
-    img.loading = 'eager';
-    img.decoding = 'async';
-    img.addEventListener('error', ()=>{
-      figure.classList.add('is-missing');
-      img.remove();
-      const note = document.createElement('span');
-      note.className = 'wisdom-flipbook-missing';
-      note.textContent = 'Page image missing.';
-      figure.appendChild(note);
-    }, { once: true });
-    figure.appendChild(img);
-    return figure;
-  }
-
-  function wisdomShowsSpread(){
-    return wisdomIsDesktopSpread() && wisdomCurrentPage !== 1 && (wisdomCurrentPage + 1 <= WISDOM_TOTAL_PAGES);
-  }
-
-  function wisdomBuildGroup(){
-    const group = document.createElement('div');
-    const showSpread = wisdomShowsSpread();
-    group.className = showSpread ? 'wisdom-flipbook-group is-spread' : 'wisdom-flipbook-group';
-    group.appendChild(wisdomMakePageFigure(wisdomCurrentPage));
-    if(showSpread){
-      group.appendChild(wisdomMakePageFigure(wisdomCurrentPage + 1));
-    }
-    return group;
-  }
-
-  function wisdomUpdateChrome(){
-    const seq = wisdomGetSequence();
-    const idx = seq.indexOf(wisdomCurrentPage);
-    const showSpread = wisdomShowsSpread();
-
-    if(wisdomCount){
-      wisdomCount.textContent = showSpread
-        ? `Pages ${wisdomCurrentPage}\u2013${wisdomCurrentPage + 1} of ${WISDOM_TOTAL_PAGES}`
-        : `Page ${wisdomCurrentPage} of ${WISDOM_TOTAL_PAGES}`;
-    }
-    if(wisdomPrevBtn) wisdomPrevBtn.disabled = idx <= 0;
-    if(wisdomNextBtn) wisdomNextBtn.disabled = idx >= seq.length - 1;
-
-    const preloadTargets = [];
-    if(idx > 0) preloadTargets.push(seq[idx - 1], seq[idx - 1] + 1);
-    if(idx < seq.length - 1) preloadTargets.push(seq[idx + 1], seq[idx + 1] + 1);
-    wisdomPreload(preloadTargets);
-  }
-
-  function wisdomRenderFlipbook(){
-    if(!wisdomStage) return;
-    wisdomCurrentPage = wisdomNearestValidPage(wisdomGetSequence(), wisdomCurrentPage);
-    wisdomStage.innerHTML = '';
-    wisdomStage.appendChild(wisdomBuildGroup());
-    wisdomUpdateChrome();
-  }
-
-  function wisdomMakePageTurner(sourceFigure, direction){
-    const stageRect = wisdomStage.getBoundingClientRect();
-    const sourceImg = sourceFigure.querySelector('img');
-    const imgRect = sourceImg ? sourceImg.getBoundingClientRect() : sourceFigure.getBoundingClientRect();
-
-    const turner = document.createElement('div');
-    turner.className = 'wisdom-page-turner ' + (direction === 'next' ? 'turn-next' : 'turn-prev');
-    turner.style.top = (imgRect.top - stageRect.top) + 'px';
-    turner.style.left = (imgRect.left - stageRect.left) + 'px';
-    turner.style.width = imgRect.width + 'px';
-    turner.style.height = imgRect.height + 'px';
-
-    if(sourceImg){
-      turner.appendChild(sourceImg.cloneNode(true));
-    } else {
-      const note = document.createElement('span');
-      note.className = 'wisdom-flipbook-missing';
-      note.textContent = 'Page image missing.';
-      turner.appendChild(note);
-    }
-    return turner;
-  }
-
-  function wisdomSetControlsLocked(locked){
-    if(wisdomPrevBtn) wisdomPrevBtn.disabled = locked;
-    if(wisdomNextBtn) wisdomNextBtn.disabled = locked;
-  }
-
-  function wisdomTransitionTo(direction, targetPage){
-    if(!wisdomStage || wisdomIsTurning) return;
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const oldGroup = wisdomStage.querySelector('.wisdom-flipbook-group');
-
-    if(reduceMotion || !oldGroup){
-      wisdomCurrentPage = targetPage;
-      wisdomRenderFlipbook();
-      return;
-    }
-
-    const pages = oldGroup.querySelectorAll('.wisdom-flipbook-page');
-    const sourceFigure = direction === 'next' ? pages[pages.length - 1] : pages[0];
-
-    if(!sourceFigure){
-      wisdomCurrentPage = targetPage;
-      wisdomRenderFlipbook();
-      return;
-    }
-
-    wisdomIsTurning = true;
-    wisdomSetControlsLocked(true);
-
-    const turner = wisdomMakePageTurner(sourceFigure, direction);
-    const sourceImg = sourceFigure.querySelector('img');
-    if(sourceImg){ sourceImg.style.visibility = 'hidden'; } else { sourceFigure.style.visibility = 'hidden'; }
-
-    wisdomStage.appendChild(turner);
-
-    turner.addEventListener('animationend', ()=>{
-      turner.remove();
-      wisdomCurrentPage = targetPage;
-      wisdomRenderFlipbook();
-      wisdomIsTurning = false;
-    }, { once: true });
-  }
-
-  function wisdomGoNext(){
-    if(wisdomIsTurning) return;
-    const seq = wisdomGetSequence();
-    const idx = seq.indexOf(wisdomCurrentPage);
-    if(idx < seq.length - 1){ wisdomTransitionTo('next', seq[idx + 1]); }
-  }
-
-  function wisdomGoPrev(){
-    if(wisdomIsTurning) return;
-    const seq = wisdomGetSequence();
-    const idx = seq.indexOf(wisdomCurrentPage);
-    if(idx > 0){ wisdomTransitionTo('prev', seq[idx - 1]); }
-  }
-
-  wisdomPrevBtn?.addEventListener('click', wisdomGoPrev);
-  wisdomNextBtn?.addEventListener('click', wisdomGoNext);
-
-  let wisdomResizeTimer = null;
-  window.addEventListener('resize', ()=>{
-    if(!wisdomLookbookModal || wisdomLookbookModal.hidden) return;
-    clearTimeout(wisdomResizeTimer);
-    wisdomResizeTimer = setTimeout(wisdomRenderFlipbook, 150);
-  });
-
-  function openWisdomLookbook(){
-    if(!wisdomLookbookModal) return;
-    lastWisdomLookbookFocus = document.activeElement;
-    wisdomCurrentPage = 1;
-    wisdomLookbookModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    wisdomRenderFlipbook();
-    wisdomLookbookClose?.focus();
-  }
-
-  function closeWisdomLookbook(){
-    if(!wisdomLookbookModal) return;
-    wisdomLookbookModal.hidden = true;
-    document.body.style.overflow = '';
-    if(lastWisdomLookbookFocus) lastWisdomLookbookFocus.focus();
-  }
-
-  document
-    .querySelectorAll('#open-wisdom-lookbook, .wisdom-open-lookbook')
-    .forEach((button)=>{ button.addEventListener('click', openWisdomLookbook); });
-  wisdomLookbookClose?.addEventListener('click', closeWisdomLookbook);
-
-  wisdomLookbookModal?.addEventListener('click', (event)=>{
-    if(event.target.matches('[data-close-lookbook]')){ closeWisdomLookbook(); }
-  });
-
-  window.addEventListener('keydown', (event)=>{
-    if(!wisdomLookbookModal || wisdomLookbookModal.hidden) return;
-    if(event.key === 'Escape'){ closeWisdomLookbook(); }
-    if(event.key === 'ArrowRight'){ wisdomGoNext(); }
-    if(event.key === 'ArrowLeft'){ wisdomGoPrev(); }
-  });
-
-  /* ── Hero scroll link — smooth scroll to #home-intro, respects reduced-motion ── */
-  (function() {
-    const scrollLink = document.getElementById('hero-scroll-link');
-    if (!scrollLink) return;
-    scrollLink.addEventListener('click', function(e) {
-      const target = document.getElementById('home-intro');
-      if (!target) return;
-      e.preventDefault();
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
-  })();
-</script>
-
-</body>
-</html>
